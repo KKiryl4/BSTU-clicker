@@ -8,31 +8,31 @@ int main() {
 	sf::RectangleShape btnOPI(sf::Vector2f(250.f, 70.f));
 	btnOPI.setPosition(500.f - btnOPI.getGlobalBounds().width / 2.f, 280.f);
 	btnOPI.setFillColor(sf::Color(28, 115, 82));
-	btnOPI.setOutlineThickness(2.f);
+	btnOPI.setOutlineThickness(3.f);
 	btnOPI.setOutlineColor(sf::Color(70, 185, 135));
 
 	sf::RectangleShape btnKAR(sf::Vector2f(250.f, 70.f));
 	btnKAR.setPosition(500.f - btnKAR.getGlobalBounds().width / 2.f, 360.f);
 	btnKAR.setFillColor(sf::Color(28, 115, 82));
-	btnKAR.setOutlineThickness(2.f);
+	btnKAR.setOutlineThickness(3.f);
 	btnKAR.setOutlineColor(sf::Color(70, 185, 135));
 
 	sf::RectangleShape btnALOWS(sf::Vector2f(250.f, 70.f));
 	btnALOWS.setPosition(500.f - btnALOWS.getGlobalBounds().width / 2.f, 440.f);
 	btnALOWS.setFillColor(sf::Color(28, 115, 82));
-	btnALOWS.setOutlineThickness(2.f);
+	btnALOWS.setOutlineThickness(3.f);
 	btnALOWS.setOutlineColor(sf::Color(70, 185, 135));
 
 	sf::RectangleShape btnLINAL(sf::Vector2f(250.f, 70.f));
 	btnLINAL.setPosition(500.f - btnLINAL.getGlobalBounds().width / 2.f, 520.f);
 	btnLINAL.setFillColor(sf::Color(28, 115, 82));
-	btnLINAL.setOutlineThickness(2.f);
+	btnLINAL.setOutlineThickness(3.f);
 	btnLINAL.setOutlineColor(sf::Color(70, 185, 135));
 
 	sf::RectangleShape btnOAIP(sf::Vector2f(250.f, 70.f));
 	btnOAIP.setPosition(500.f - btnOAIP.getGlobalBounds().width / 2.f, 600.f);
 	btnOAIP.setFillColor(sf::Color(28, 115, 82));
-	btnOAIP.setOutlineThickness(2.f);
+	btnOAIP.setOutlineThickness(3.f);
 	btnOAIP.setOutlineColor(sf::Color(70, 185, 135));
 
 	//Создание шрифтов
@@ -44,20 +44,55 @@ int main() {
 	txtBSTU.setPosition(500.f - txtBSTU.getGlobalBounds().width / 2.f, 100.f);
 	txtBSTU.setFillColor(sf::Color(255, 140, 35));
 
+	//Главный цикл
 	while (window.isOpen()) {
 		sf::Event event;
 
 		while (window.pollEvent(event)) {
 			if (event.type == sf::Event::Closed) window.close();
 		}
-		
+		sf::Vector2f cursorPosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+
+		// Смена цвета границы при наведении
+		if (btnOPI.getGlobalBounds().contains(cursorPosition)) {
+			btnOPI.setOutlineColor(sf::Color(255, 140, 35));
+		}
+		else {
+			btnOPI.setOutlineColor(sf::Color(70, 185, 135));
+		}
+		if (btnKAR.getGlobalBounds().contains(cursorPosition)) {
+			btnKAR.setOutlineColor(sf::Color(255, 140, 35));
+		}
+		else {
+			btnKAR.setOutlineColor(sf::Color(70, 185, 135));
+		}
+		if (btnALOWS.getGlobalBounds().contains(cursorPosition)) {
+			btnALOWS.setOutlineColor(sf::Color(255, 140, 35));
+		}
+		else {
+			btnALOWS.setOutlineColor(sf::Color(70, 185, 135));
+		}
+		if (btnLINAL.getGlobalBounds().contains(cursorPosition)) {
+			btnLINAL.setOutlineColor(sf::Color(255, 140, 35));
+		}
+		else {
+			btnLINAL.setOutlineColor(sf::Color(70, 185, 135));
+		}
+		if (btnOAIP.getGlobalBounds().contains(cursorPosition)) {
+			btnOAIP.setOutlineColor(sf::Color(255, 140, 35));
+		}
+		else {
+			btnOAIP.setOutlineColor(sf::Color(70, 185, 135));
+		}
+
+		//Вывод всего нарисованного на экран
 		window.clear(sf::Color(16, 26, 24));
 
 		window.draw(btnOPI);
 		window.draw(btnKAR);
+		window.draw(btnALOWS);
 		window.draw(btnLINAL);
 		window.draw(btnOAIP);
-		window.draw(btnALOWS);
 		window.draw(txtBSTU);
 
 		window.display();
