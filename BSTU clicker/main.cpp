@@ -1,4 +1,5 @@
 #include "moduls.h"
+
 int main() {
 
 	GameData data;
@@ -47,15 +48,14 @@ int main() {
 	sf::Text txtBSTU(L"BSTU  LIFE", BSTUL, 50);
 	txtBSTU.setPosition(500.f - txtBSTU.getGlobalBounds().width / 2.f, 100.f);
 	txtBSTU.setFillColor(sf::Color(255, 140, 35));
+
+	sf::Text txtKAR(L"КЯР", font, 30);
+	txtKAR.setPosition(500.f - txtKAR.getGlobalBounds().width / 2.f, 380.f);
+	txtKAR.setFillColor(sf::Color(255, 140, 35));
+
 	sf::Text txtALOWS(L"АЛОВС", font, 30);
 	txtALOWS.setPosition(500.f - txtALOWS.getGlobalBounds().width / 2.f, 460.f);
 	txtALOWS.setFillColor(sf::Color(255, 140, 35));
-	sf::Text txtOPI(L"OPI", font, 30);
-	txtOPI.setPosition(500.f - txtOPI.getGlobalBounds().width / 2.f, 300.f);
-	txtOPI.setFillColor(sf::Color(255, 140, 35));
-	sf::Text txtOAIP(L"OAIP", font, 30);
-	txtOAIP.setPosition(500.f - txtOAIP.getGlobalBounds().width / 2.f, 620.f);
-	txtOAIP.setFillColor(sf::Color(255, 140, 35));
 
 	//Главный цикл
 	while (window.isOpen()) {
@@ -66,10 +66,10 @@ int main() {
 			if (event.type == sf::Event::Closed) window.close();
 			if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
 				if (btnOPI.getGlobalBounds().contains(cursorPosition)) {
-					runOPI(window, data);
+					txtBSTU.setFillColor(sf::Color::Red);
 				}
 				if (btnKAR.getGlobalBounds().contains(cursorPosition)) {
-					txtBSTU.setFillColor(sf::Color::Red);
+					runKAR(window, data);
 				}
 				if (btnALOWS.getGlobalBounds().contains(cursorPosition)) {
 					runALOWS(window, data);
@@ -78,7 +78,7 @@ int main() {
 					txtBSTU.setFillColor(sf::Color::Red);
 				}
 				if (btnOAIP.getGlobalBounds().contains(cursorPosition)) {
-					runOAIP(window, data);
+					txtBSTU.setFillColor(sf::Color::Red);
 				}
 			}
 		}
@@ -117,14 +117,14 @@ int main() {
 
 		//Вывод всего нарисованного на экран
 		window.clear(sf::Color(16, 26, 24));
+
 		window.draw(btnOPI);
-		window.draw(txtOPI);
 		window.draw(btnKAR);
 		window.draw(btnALOWS);
 		window.draw(btnLINAL);
 		window.draw(btnOAIP);
-		window.draw(txtOAIP);
 		window.draw(txtBSTU);
+		window.draw(txtKAR);
 		window.draw(txtALOWS);
 
 		window.display();
