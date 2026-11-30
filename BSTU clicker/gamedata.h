@@ -2,6 +2,7 @@
 struct GameData {
 	int ClickCounterAlows = 0;
     int ClickCounterOPI = 0;
+    int ClickCounterOAIP = 0;
 };
 struct FloatingText {
     sf::Text text;

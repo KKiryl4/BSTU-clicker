@@ -53,6 +53,9 @@ int main() {
 	sf::Text txtOPI(L"OPI", font, 30);
 	txtOPI.setPosition(500.f - txtOPI.getGlobalBounds().width / 2.f, 300.f);
 	txtOPI.setFillColor(sf::Color(255, 140, 35));
+	sf::Text txtOAIP(L"OAIP", font, 30);
+	txtOAIP.setPosition(500.f - txtOAIP.getGlobalBounds().width / 2.f, 620.f);
+	txtOAIP.setFillColor(sf::Color(255, 140, 35));
 
 	//Главный цикл
 	while (window.isOpen()) {
@@ -75,7 +78,7 @@ int main() {
 					txtBSTU.setFillColor(sf::Color::Red);
 				}
 				if (btnOAIP.getGlobalBounds().contains(cursorPosition)) {
-					txtBSTU.setFillColor(sf::Color::Red);
+					runOAIP(window, data);
 				}
 			}
 		}
@@ -120,6 +123,7 @@ int main() {
 		window.draw(btnALOWS);
 		window.draw(btnLINAL);
 		window.draw(btnOAIP);
+		window.draw(txtOAIP);
 		window.draw(txtBSTU);
 		window.draw(txtALOWS);
 

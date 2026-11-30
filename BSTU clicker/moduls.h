@@ -8,5 +8,5 @@
 void runOPI(sf::RenderWindow& window, GameData& data);
 void runKAR();
 void runALOWS(sf::RenderWindow& window, GameData& data);
-void runOAIP();
+void runOAIP(sf::RenderWindow& window, GameData& data);
 void runLINAL();
