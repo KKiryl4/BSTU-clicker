@@ -1,6 +1,8 @@
 #include "moduls.h"
 void runALOWS(sf::RenderWindow& window, GameData& data) {
-    bool ShowQuest = false;
+    bool ShowQuest[4] = { false, false, false, false };
+    bool ShowPerezdacha = false;
+    const float secundi = 3.0f;
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 
 
@@ -37,11 +39,17 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     btnLab4.setOutlineThickness(3.f);
     btnLab4.setOutlineColor(sf::Color(70, 185, 135));
 
-    sf::RectangleShape btnQuest(sf::Vector2f(320.f, 160.f));
+    sf::RectangleShape btnQuest(sf::Vector2f(420.f, 260.f));
     btnQuest.setPosition(500.f - btnQuest.getGlobalBounds().width / 2.f, 160.f);    
     btnQuest.setFillColor(sf::Color(28, 115, 82));
     btnQuest.setOutlineThickness(3.f);
     btnQuest.setOutlineColor(sf::Color(70, 185, 135));
+
+    sf::RectangleShape btnPerezdacha(sf::Vector2f(320.f, 160.f));
+    btnPerezdacha.setPosition(500.f - btnPerezdacha.getGlobalBounds().width / 2.f, 160.f);
+    btnPerezdacha.setFillColor(sf::Color(28, 115, 82));
+    btnPerezdacha.setOutlineThickness(3.f);
+    btnPerezdacha.setOutlineColor(sf::Color(70, 185, 135));
 
     //Загрузка шрифтов
     sf::Font font;
@@ -72,32 +80,37 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     txtCounter.setPosition(500.f - txtCounter.getGlobalBounds().width / 2.f, 60.f);
     txtCounter.setFillColor(sf::Color(255, 140, 35));
 
-    sf::Text txtQuest1(L"----Первый вопроc----", font, 20);                              
+    sf::Text txtQuest1(L"----Первый вопроc----", font, 24);                              
     txtQuest1.setPosition(500.f - txtQuest1.getGlobalBounds().width / 2.f, 160.f);
     txtQuest1.setFillColor(sf::Color(255, 140, 35));
 
-    sf::Text txtQuestQ(L" \t\t\t Переведите 9 в \n двоичную систему счисления", font, 18);
+    sf::Text txtQuestQ(L" \t\t\t Переведите 9 в \n двоичную систему счисления", font, 24);
     txtQuestQ.setPosition(500.f - txtQuestQ.getGlobalBounds().width / 2.f, 185.f);
     txtQuestQ.setFillColor(sf::Color(255, 140, 35));
 
-    sf::Text txtQuestQ1(L"1. 1010", font, 16);
-    txtQuestQ1.setPosition(500.f - txtQuestQ1.getGlobalBounds().width / 2.f, 230.f);
+    sf::Text txtQuestQ1(L"1. 1010", font, 25);
+    txtQuestQ1.setPosition(502.f - txtQuestQ1.getGlobalBounds().width / 2.f, 250.f);
     txtQuestQ1.setFillColor(sf::Color(255, 140, 35));
 
-    sf::Text txtQuestQ2(L"2. 1011", font, 16);
-    txtQuestQ2.setPosition(500.f - txtQuestQ2.getGlobalBounds().width / 2.f, 250.f);
+    sf::Text txtQuestQ2(L"2. 1011", font, 25);
+    txtQuestQ2.setPosition(500.f - txtQuestQ2.getGlobalBounds().width / 2.f, 280.f);
     txtQuestQ2.setFillColor(sf::Color(255, 140, 35));
 
-    sf::Text txtQuestQ3(L"3. 1001", font, 16);
-    txtQuestQ3.setPosition(500.f - txtQuestQ3.getGlobalBounds().width / 2.f, 270.f);
+    sf::Text txtQuestQ3(L"3. 1001", font, 25);
+    txtQuestQ3.setPosition(504.f - txtQuestQ3.getGlobalBounds().width / 2.f, 310.f);
     txtQuestQ3.setFillColor(sf::Color(255, 140, 35));
 
-    sf::Text txtQuestQ4(L"4. 0111", font, 16);
-    txtQuestQ4.setPosition(500.f - txtQuestQ4.getGlobalBounds().width / 2.f, 290.f);
+    sf::Text txtQuestQ4(L"4. 0111", font, 25);
+    txtQuestQ4.setPosition(500.f - txtQuestQ4.getGlobalBounds().width / 2.f, 340.f);
     txtQuestQ4.setFillColor(sf::Color(255, 140, 35));
+
+    sf::Text txtPerezdacha(L"Пересдача", font, 34);
+    txtPerezdacha.setPosition(500.f - txtPerezdacha.getGlobalBounds().width / 2.f, 210.f);
+    txtPerezdacha.setFillColor(sf::Color::Red);
 
     std::vector<FloatingText> floatingTexts;
     sf::Clock deltaClock;
+    sf::Clock perezdacha;
     
     //Главный цикл
     while (window.isOpen()) {
@@ -119,7 +132,7 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
                 }
                 if (btnLab1.getGlobalBounds().contains(cursorPosition)) {                                         //при наведении на кнопку
                     if (data.ClickCounterAlows == 100) {                                                           // необходимое кол-во кликов
-                        ShowQuest = true;
+                        ShowQuest[1] = true;
                     }
                 }
                 FloatingText ft; //Всплывающий текст при нажатии на кликер
@@ -136,11 +149,17 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
             if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
                 return;
             }
-            if (ShowQuest) {
+            if (ShowQuest[1]) {
                 if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Num3) {
-                    ShowQuest = false;
-                    
+                    ShowQuest[2] = true;
+                    ShowQuest[1] = false;
                     window.clear();
+                }
+                else if (event.type == sf::Event::KeyPressed && (event.key.code == sf::Keyboard::Num1 || event.key.code == sf::Keyboard::Num2 || event.key.code == sf::Keyboard::Num4)) {
+                    data.ClickCounterAlows = 0;
+                    ShowQuest[1] = false;
+                    ShowPerezdacha = true;
+                    perezdacha.restart();
                 }
             }
         }
@@ -188,6 +207,9 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
         else {
             btnClick.setOutlineColor(sf::Color(70, 185, 135));
         }
+        if (perezdacha.getElapsedTime().asSeconds() >= secundi) {
+            ShowPerezdacha = false;
+        }
         // Загрузка новых элементов
         txtCounter.setString(L"Процент подготовленности: " + std::to_wstring(data.ClickCounterAlows) + L"%");
 
@@ -204,7 +226,13 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
         window.draw(txtLabor2);
         window.draw(txtLabor3);
         window.draw(txtLabor4);
-        if (ShowQuest) {
+        if (ShowPerezdacha) {
+            window.clear(sf::Color(16, 26, 24));
+            window.draw(btnPerezdacha);
+            window.draw(txtPerezdacha);
+        }
+        if (ShowQuest[1]) {
+            window.clear(sf::Color(16, 26, 24));
             window.draw(btnQuest);
             window.draw(txtQuest1);
             window.draw(txtQuestQ);
@@ -212,8 +240,12 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
             window.draw(txtQuestQ2);
             window.draw(txtQuestQ3);
             window.draw(txtQuestQ4);
-            
         }
+        if (ShowQuest[2]) {
+            window.clear(sf::Color(16, 26, 24));
+            window.draw(btnQuest);
+        }
+        
         window.display();
     }
 }
