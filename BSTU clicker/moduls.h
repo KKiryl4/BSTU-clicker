@@ -5,8 +5,9 @@
 #include <cstdlib> 
 #include <ctime>  
 #include "gamedata.h"
+#include <vector>
 void runOPI(sf::RenderWindow& window, GameData& data);
 void runKAR(sf::RenderWindow& window, GameData& data);
 void runALOWS(sf::RenderWindow& window, GameData& data);
 void runOAIP(sf::RenderWindow& window, GameData& data);
-void runLINAL();
+void runLINAL(sf::RenderWindow& window, GameData& data);

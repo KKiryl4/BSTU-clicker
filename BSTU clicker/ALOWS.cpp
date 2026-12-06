@@ -124,9 +124,6 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     txtRandQuest2.setFillColor(sf::Color(255, 140, 35));
 
     //////////////
-   
-
-    std::vector<FloatingText> floatingTexts;
     
     
     //Главный цикл//
@@ -184,23 +181,7 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
                 }
                 if (data.ClickCounterAlows == 3) { //Возможность сдать любую лабу при достижении 3 кликов
                     if (btnLab1.getGlobalBounds().contains(cursorPosition)) {
-                        ShowQuestLab[1] = true;
-                        data.ClickCounterAlows = 0;
-                    }
-                    if (btnLab2.getGlobalBounds().contains(cursorPosition)) {
-                        ShowQuestLab[2] = true;
-                        data.ClickCounterAlows = 0;
-                    }
-                    if (btnLab1.getGlobalBounds().contains(cursorPosition)) {
-                        ShowQuestLab[3] = true;
-                        data.ClickCounterAlows = 0;
-                    }
-                    if (btnLab1.getGlobalBounds().contains(cursorPosition)) {
-                        ShowQuestLab[4] = true;
-                        data.ClickCounterAlows = 0;
-                    }
-                    if (btnLab1.getGlobalBounds().contains(cursorPosition)) {
-                        ShowQuestLab[5] = true;
+                        
                         data.ClickCounterAlows = 0;
                     }
                 }
@@ -209,18 +190,6 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
                 if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
                     return;
                 }
-            }
-            if (ShowQuestLab[1]) {
-                
-            }
-            if (ShowQuestLab[2]) {
-
-            }
-            if (ShowQuestLab[3]) {
-
-            }
-            if (ShowQuestLab[4]) {
-
             }
             if (ShowRandomQuest) {
                 if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Num3) {

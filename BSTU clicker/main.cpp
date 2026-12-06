@@ -3,6 +3,7 @@
 int main() {
 
 	GameData data;
+	sf::Event event;
 
 	sf::RenderWindow window(sf::VideoMode(1000, 800), L"BSTU life");
 	window.setFramerateLimit(60);
@@ -57,17 +58,20 @@ int main() {
 	txtALOWS.setPosition(500.f - txtALOWS.getGlobalBounds().width / 2.f, 460.f);
 	txtALOWS.setFillColor(sf::Color(255, 140, 35));
 
-	sf::Text txtOPI(L"OPI", font, 30);
+	sf::Text txtOPI(L"ОПИ", font, 30);
 	txtOPI.setPosition(500.f - txtOPI.getGlobalBounds().width / 2.f, 300.f);
 	txtOPI.setFillColor(sf::Color(255, 140, 35));
 
-	sf::Text txtOAIP(L"OAIP", font, 30);
+	sf::Text txtOAIP(L"ОАиП", font, 30);
 	txtOAIP.setPosition(500.f - txtOAIP.getGlobalBounds().width / 2.f, 620.f);
 	txtOAIP.setFillColor(sf::Color(255, 140, 35));
 
+	sf::Text txtLINAL(L"ЛИНАЛ", font, 30);
+	txtLINAL.setPosition(490.f - txtOAIP.getGlobalBounds().width / 2.f, 540.f);
+	txtLINAL.setFillColor(sf::Color(255, 140, 35));
+
 	//Главный цикл
 	while (window.isOpen()) {
-		sf::Event event;
 		sf::Vector2f cursorPosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
 
 		while (window.pollEvent(event)) { //Обработка действий пользователя
@@ -83,7 +87,7 @@ int main() {
 					runALOWS(window, data);
 				}
 				if (btnLINAL.getGlobalBounds().contains(cursorPosition)) {
-					txtBSTU.setFillColor(sf::Color::Red);
+					runLINAL(window, data);
 				}
 				if (btnOAIP.getGlobalBounds().contains(cursorPosition)) {
 					runOAIP(window, data);
@@ -128,13 +132,14 @@ int main() {
 		window.draw(btnOPI);
 		window.draw(txtOPI);
 		window.draw(btnKAR);
+		window.draw(txtKAR);
 		window.draw(btnALOWS);
+		window.draw(txtALOWS);
 		window.draw(btnLINAL);
+		window.draw(txtLINAL);
 		window.draw(btnOAIP);
 		window.draw(txtOAIP);
 		window.draw(txtBSTU);
-		window.draw(txtKAR);
-		window.draw(txtALOWS);
 
 		window.display();
 	}
