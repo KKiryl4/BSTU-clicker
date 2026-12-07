@@ -43,7 +43,7 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     sf::RectangleShape btnLab1(sf::Vector2f(300.f, 70.f));
     btnLab1.setPosition(842.f - btnLab1.getGlobalBounds().width / 2.f, 8.f);     
     btnLab1.setFillColor(sf::Color(28, 115, 82));
-    btnLab1.setOutlineThickness(3.f);
+    btnLab1.setOutlineThickness(3.f);                                                                                                       
     btnLab1.setOutlineColor(sf::Color(70, 185, 135));
 
     sf::RectangleShape btnLab2(sf::Vector2f(300.f, 70.f));
@@ -212,6 +212,7 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
                             ShowRandomQuest = false;   
                         }
                         else {
+                            data.ClickCounterAlows -= 1;
                             ShowRandomQuest = false;
                             ShowFalse = true;
                             perezdacha.restart();
