@@ -212,6 +212,7 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
                             ShowRandomQuest = false;   
                         }
                         else {
+                            data.ClickCounterAlows -= 1;
                             ShowRandomQuest = false;
                             ShowFalse = true;
                             perezdacha.restart();

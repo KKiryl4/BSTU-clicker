@@ -212,6 +212,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
                             ShowRandomQuest = false;
                         }
                         else {
+                            data.ClickCounterOAIP -= 1;
                             ShowRandomQuest = false;
                             ShowFalse = true;
                             perezdacha.restart();
