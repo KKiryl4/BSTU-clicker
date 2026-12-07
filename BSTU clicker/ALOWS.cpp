@@ -4,12 +4,18 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     //Каждый блок содержит однотипный код который пишется по одному и тому же шаблону
 
 
-    //Переменные для работы//
 
+    //Переменные для работы//
+    QuestALOWS questData; //Подключаю вопросы из gamedata
+    static std::mt19937 gen(std::random_device{}()); //Создание генератора рандомных чисел для вопросов
+    std::uniform_int_distribution<> dist(0, questData.alows.size() - 1);
+    int RandomQuest = 0; //Переменная для вывода рандомного вопроса
     float radius = 110.f; //Радиус для кнопки
     bool ShowQuestLab[6] = { false, false, false, false, false, false }; //Массив для вывода вопросов
+    bool ShowLab[4] = { false, false, false, false }; //Массив для вывода лабораторной
     bool ShowRandomQuest = false; //Переменная отвечающая за вывод рандомного тест вопроса при нажатии
     bool ShowPerezdacha = false; //Вывод пересдачи лабы или экзамена
+    bool ShowFalse = false; //Вывод сообщения о неправильном ответе
     const float secundi = 2.0f; //Время показа сообщения о пересдаче
     sf::Clock perezdacha; //Создание таймера для подсчета времени вывода сообщения о пересдаче
     sf::Event event; //Переменная для обработки действий пользователя
@@ -58,7 +64,7 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     btnLab4.setOutlineThickness(3.f);
     btnLab4.setOutlineColor(sf::Color(70, 185, 135));
 
-    sf::RectangleShape btnRandQuest(sf::Vector2f(270.f, 190.f));
+    sf::RectangleShape btnRandQuest(sf::Vector2f(680.f, 360.f));
     btnRandQuest.setPosition(500.f - btnRandQuest.getGlobalBounds().width / 2.f, 160.f);    
     btnRandQuest.setFillColor(sf::Color(28, 115, 82));
     btnRandQuest.setOutlineThickness(3.f);
@@ -100,28 +106,13 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     txtPerezdacha.setPosition(500.f - txtPerezdacha.getGlobalBounds().width / 2.f, 210.f);
     txtPerezdacha.setFillColor(sf::Color::Red);
 
-    sf::Text txtRandQuest1(
-        LR"(Переведите 9 в двоичную 
-систему счисления  
+    sf::Text txtFalse(L"Неверный ответ!", font, 34);
+    txtFalse.setPosition(500.f - txtFalse.getGlobalBounds().width / 2.f, 240.f);
+    txtFalse.setFillColor(sf::Color::Red);
 
-    1. 1010 
-    2. 1011
-    3. 1001
-    4. 0111)", font, 18);
-    txtRandQuest1.setPosition(500.f - txtRandQuest1.getGlobalBounds().width / 2.f, 160.f);
-    txtRandQuest1.setFillColor(sf::Color(255, 140, 35));
-
-    sf::Text txtRandQuest2(
-        LR"(Чему равен двоичный код 
-1011 в десятичной системе 
-счисления
-
-    1. 11
-    2. 13
-    3. 9
-    4. 10)", font, 18);
-    txtRandQuest2.setPosition(500.f - txtRandQuest2.getGlobalBounds().width / 2.f, 160.f);
-    txtRandQuest2.setFillColor(sf::Color(255, 140, 35));
+    sf::Text txtQuest(questData.alows[RandomQuest].text, font, 16);
+    txtQuest.setPosition(500.f - txtQuest.getGlobalBounds().width / 2.f, 170.f);
+    txtQuest.setFillColor(sf::Color(255, 140, 35));
 
     //////////////
     
@@ -176,27 +167,61 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
                 return;
             }
             if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) { //Все действия связанные с нажатием левой кнопки мыши
-                if (btnClick.getGlobalBounds().contains(cursorPosition)) {
-                        ShowRandomQuest = true;
+                if (btnClick.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
+                    ShowRandomQuest = true;
+                    RandomQuest = dist(gen); 
+                    txtQuest.setString(questData.alows[RandomQuest].text);
+                    txtQuest.setPosition(500.f - txtQuest.getGlobalBounds().width / 2.f, 170.f);
+                    
                 }
-                if (data.ClickCounterAlows == 3) { //Возможность сдать любую лабу при достижении 3 кликов
-                    if (btnLab1.getGlobalBounds().contains(cursorPosition)) {
-                        
-                        data.ClickCounterAlows = 0;
+                if (data.ClickCounterAlows >= 5) { //Возможность сдать любую лабу при достижении 5 кликов
+                    if (btnLab1.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
+                        ShowLab[0] = true;
+                        data.ClickCounterAlows -= 5;
+                    }
+                    if (btnLab2.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
+                        data.ClickCounterAlows -= 5;
+                        ShowLab[1] = true;
+                    }
+                    if (btnLab3.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
+                        data.ClickCounterAlows -= 5;
+                        ShowLab[2] = true;
+                    }
+                    if (btnLab4.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
+                        data.ClickCounterAlows -= 5;
+                        ShowLab[3] = true;
                     }
                 }
             }
-            if (!ShowRandomQuest) {
+            if (!ShowRandomQuest && !ShowLab[0] && !ShowLab[1] && !ShowLab[2] && !ShowLab[3]) {
                 if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
                     return;
                 }
             }
             if (ShowRandomQuest) {
-                if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Num3) {
-                    data.ClickCounterAlows += 1;
-                    ShowRandomQuest = false;
+                if (event.type == sf::Event::KeyPressed) {
+                    int pressedKey = 0;
+                    if (event.key.code == sf::Keyboard::Num1) pressedKey = 1;
+                    if (event.key.code == sf::Keyboard::Num2) pressedKey = 2;
+                    if (event.key.code == sf::Keyboard::Num3) pressedKey = 3;
+                    if (event.key.code == sf::Keyboard::Num4) pressedKey = 4;
+
+                    if (pressedKey != 0) {
+                        if (pressedKey == questData.alows[RandomQuest].correctOption) {
+                            data.ClickCounterAlows += 1; 
+                            ShowRandomQuest = false;   
+                        }
+                        else {
+                            ShowRandomQuest = false;
+                            ShowFalse = true;
+                            perezdacha.restart();
+                        }
+                    }
                 }
             }
+        }
+        if (perezdacha.getElapsedTime().asSeconds() >= 2.0f) {
+            ShowFalse = false;
         }
 
         /////////////
@@ -217,10 +242,18 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
         window.draw(txtLabor2);
         window.draw(txtLabor3);
         window.draw(txtLabor4);
+        if (ShowFalse) {
+            window.clear(sf::Color(16, 26, 24));
+            window.draw(btnRandQuest);
+            window.draw(txtFalse);
+        }
         if (ShowRandomQuest) {
             window.clear(sf::Color(16, 26, 24));
             window.draw(btnRandQuest);
-            window.draw(txtRandQuest2);
+            window.draw(txtQuest);
+        }
+        if (ShowLab[0]) {
+            window.clear(sf::Color(16, 26, 24));
         }
         window.display();
 

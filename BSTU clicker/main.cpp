@@ -4,7 +4,6 @@ int main() {
 
 	GameData data;
 	sf::Event event;
-
 	sf::RenderWindow window(sf::VideoMode(1000, 800), L"BSTU life");
 	window.setFramerateLimit(60);
 

@@ -6,6 +6,7 @@
 #include <ctime>  
 #include "gamedata.h"
 #include <vector>
+#include <random>
 void runOPI(sf::RenderWindow& window, GameData& data);
 void runKAR(sf::RenderWindow& window, GameData& data);
 void runALOWS(sf::RenderWindow& window, GameData& data);
