@@ -1,6 +1,6 @@
 #pragma once
 struct GameData {
-	int ClickCounterAlows = 9;
+	int ClickCounterAlows = 0;
     int ClickCounterOPI = 0;
     int ClickCounterKAR = 0;
     int ClickCounterOAIP = 0;
