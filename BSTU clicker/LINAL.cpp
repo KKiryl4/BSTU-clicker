@@ -212,6 +212,7 @@ void runLINAL(sf::RenderWindow& window, GameData& data) {
                             ShowRandomQuest = false;
                         }
                         else {
+                            data.ClickCounterLINAL -= 1;
                             ShowRandomQuest = false;
                             ShowFalse = true;
                             perezdacha.restart();
