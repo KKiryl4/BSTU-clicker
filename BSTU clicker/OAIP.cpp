@@ -174,21 +174,21 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
                     txtQuest.setPosition(500.f - txtQuest.getGlobalBounds().width / 2.f, 170.f);
 
                 }
-                if (data.ClickCounterAlows >= 5) { //Возможность сдать любую лабу при достижении 5 кликов
+                if (data.ClickCounterOAIP >= 5) { //Возможность сдать любую лабу при достижении 5 кликов
                     if (btnLab1.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
                         ShowLab[0] = true;
-                        data.ClickCounterAlows -= 5;
+                        data.ClickCounterOAIP -= 5;
                     }
                     if (btnLab2.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
-                        data.ClickCounterAlows -= 5;
+                        data.ClickCounterOAIP -= 5;
                         ShowLab[1] = true;
                     }
                     if (btnLab3.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
-                        data.ClickCounterAlows -= 5;
+                        data.ClickCounterOAIP -= 5;
                         ShowLab[2] = true;
                     }
                     if (btnLab4.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
-                        data.ClickCounterAlows -= 5;
+                        data.ClickCounterOAIP -= 5;
                         ShowLab[3] = true;
                     }
                 }
