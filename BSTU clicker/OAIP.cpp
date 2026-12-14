@@ -86,78 +86,78 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
     sf::CircleShape btnClick(radius);
     btnClick.setOrigin(radius, radius);
     btnClick.setPosition(150.f, 650.f);
-    btnClick.setFillColor(sf::Color(28, 115, 82));
+    btnClick.setFillColor(sf::Color(35, 110, 65));
     btnClick.setOutlineThickness(4.f);
-    btnClick.setOutlineColor(sf::Color(70, 185, 135));
+    btnClick.setOutlineColor(sf::Color(218, 165, 32));
 
     sf::RectangleShape btnLab1(sf::Vector2f(300.f, 70.f));
     btnLab1.setPosition(842.f - btnLab1.getGlobalBounds().width / 2.f, 8.f);
-    btnLab1.setFillColor(sf::Color(28, 115, 82));
+    btnLab1.setFillColor(sf::Color(35, 110, 65));
     btnLab1.setOutlineThickness(3.f);
-    btnLab1.setOutlineColor(sf::Color(70, 185, 135));
+    btnLab1.setOutlineColor(sf::Color(218, 165, 32));
 
     sf::RectangleShape btnLab2(sf::Vector2f(300.f, 70.f));
     btnLab2.setPosition(842.f - btnLab2.getGlobalBounds().width / 2.f, 90.f);
-    btnLab2.setFillColor(sf::Color(28, 115, 82));
+    btnLab2.setFillColor(sf::Color(35, 110, 65));
     btnLab2.setOutlineThickness(3.f);
-    btnLab2.setOutlineColor(sf::Color(70, 185, 135));
+    btnLab2.setOutlineColor(sf::Color(218, 165, 32));
 
     sf::RectangleShape btnLab3(sf::Vector2f(300.f, 70.f));
     btnLab3.setPosition(842.f - btnLab3.getGlobalBounds().width / 2.f, 172.f);
-    btnLab3.setFillColor(sf::Color(28, 115, 82));
+    btnLab3.setFillColor(sf::Color(35, 110, 65));
     btnLab3.setOutlineThickness(3.f);
-    btnLab3.setOutlineColor(sf::Color(70, 185, 135));
+    btnLab3.setOutlineColor(sf::Color(218, 165, 32));
 
     sf::RectangleShape btnLab4(sf::Vector2f(300.f, 70.f));
     btnLab4.setPosition(842.f - btnLab4.getGlobalBounds().width / 2.f, 252.f);
-    btnLab4.setFillColor(sf::Color(28, 115, 82));
+    btnLab4.setFillColor(sf::Color(35, 110, 65));
     btnLab4.setOutlineThickness(3.f);
-    btnLab4.setOutlineColor(sf::Color(70, 185, 135));
+    btnLab4.setOutlineColor(sf::Color(218, 165, 32));
 
     sf::RectangleShape btnRandQuest(sf::Vector2f(680.f, 360.f));
     btnRandQuest.setPosition(500.f - btnRandQuest.getGlobalBounds().width / 2.f, 160.f);
-    btnRandQuest.setFillColor(sf::Color(28, 115, 82));
+    btnRandQuest.setFillColor(sf::Color(35, 110, 65));
     btnRandQuest.setOutlineThickness(3.f);
-    btnRandQuest.setOutlineColor(sf::Color(70, 185, 135));
+    btnRandQuest.setOutlineColor(sf::Color(218, 165, 32));
 
     sf::RectangleShape btnPerezdacha(sf::Vector2f(320.f, 160.f));
     btnPerezdacha.setPosition(500.f - btnPerezdacha.getGlobalBounds().width / 2.f, 160.f);
-    btnPerezdacha.setFillColor(sf::Color(28, 115, 82));
+    btnPerezdacha.setFillColor(sf::Color(35, 110, 65));
     btnPerezdacha.setOutlineThickness(3.f);
-    btnPerezdacha.setOutlineColor(sf::Color(70, 185, 135));
+    btnPerezdacha.setOutlineColor(sf::Color(218, 165, 32));
 
     sf::RectangleShape inputBox(sf::Vector2f(400.f, 50.f));
     inputBox.setPosition(300.f, 450.f);
     inputBox.setFillColor(sf::Color(30, 45, 42));
     inputBox.setOutlineThickness(2.f);
-    inputBox.setOutlineColor(sf::Color(70, 185, 135));
+    inputBox.setOutlineColor(sf::Color(218, 165, 32));
 
 
 
     //Блок для создание текста//
-    sf::Text txtTraining(L"Готовиться к контрольной", font, 18);
+    sf::Text txtTraining(L"Готовиться к лабораторной", font, 18);
     txtTraining.setPosition(150.f - txtTraining.getGlobalBounds().width / 2.f, 500.f);
-    txtTraining.setFillColor(sf::Color(255, 140, 35));
+    txtTraining.setFillColor(sf::Color(255, 255, 255));
 
-    sf::Text txtLabor1(L"Контрольная работа №1 ", font, 18);
+    sf::Text txtLabor1(L"Лабораторная работа №1 ", font, 18);
     txtLabor1.setPosition(845.f - txtLabor1.getGlobalBounds().width / 2.f, 30.f);
-    txtLabor1.setFillColor(sf::Color(255, 140, 35));
+    txtLabor1.setFillColor(sf::Color(255, 255, 255));
 
-    sf::Text txtLabor2(L"Контрольная работа №2  ", font, 18);
+    sf::Text txtLabor2(L"Лабораторная работа №2  ", font, 18);
     txtLabor2.setPosition(845.f - txtLabor2.getGlobalBounds().width / 2.f, 115.f);
-    txtLabor2.setFillColor(sf::Color(255, 140, 35));
+    txtLabor2.setFillColor(sf::Color(255, 255, 255));
 
-    sf::Text txtLabor3(L"Контрольная работа №3  ", font, 18);
+    sf::Text txtLabor3(L"Лабораторная работа №3  ", font, 18);
     txtLabor3.setPosition(845.f - txtLabor3.getGlobalBounds().width / 2.f, 195.f);
-    txtLabor3.setFillColor(sf::Color(255, 140, 35));
+    txtLabor3.setFillColor(sf::Color(255, 255, 255));
 
-    sf::Text txtLabor4(L"Контрольная работа №4  ", font, 18);
+    sf::Text txtLabor4(L"Лабораторная работа №4  ", font, 18);
     txtLabor4.setPosition(845.f - txtLabor4.getGlobalBounds().width / 2.f, 275.f);
-    txtLabor4.setFillColor(sf::Color(255, 140, 35));
+    txtLabor4.setFillColor(sf::Color(255, 255, 255));
 
     sf::Text txtCounter(L"Процент подготовленности: " + std::to_wstring(data.ClickCounterOAIP) + L"%", font, 18);
     txtCounter.setPosition(500.f - txtCounter.getGlobalBounds().width / 2.f, 60.f);
-    txtCounter.setFillColor(sf::Color(255, 140, 35));
+    txtCounter.setFillColor(sf::Color(255, 255, 255));
 
     sf::Text txtPerezdacha(L"Пересдача", font, 34);
     txtPerezdacha.setPosition(500.f - txtPerezdacha.getGlobalBounds().width / 2.f, 210.f);
@@ -169,18 +169,18 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
 
     sf::Text txtQuest(questData.oaip[RandomQuest].text, font, 16);
     txtQuest.setPosition(500.f - txtQuest.getGlobalBounds().width / 2.f, 170.f);
-    txtQuest.setFillColor(sf::Color(255, 140, 35));
+    txtQuest.setFillColor(sf::Color(255, 255, 255));
 
     std::string userInput = "";
     sf::Text txtInput;
     txtInput.setFont(font);
     txtInput.setCharacterSize(20);
-    txtInput.setFillColor(sf::Color(255, 140, 35));
+    txtInput.setFillColor(sf::Color(255, 255, 255));
     txtInput.setPosition(425.f, 458.f);
 
     sf::Text txtSDAL(L"(Сдано)", font, 14);
     txtSDAL.setPosition(845.f - txtSDAL.getGlobalBounds().width / 2.f, 55.f);
-    txtSDAL.setFillColor(sf::Color(255, 140, 35));
+    txtSDAL.setFillColor(sf::Color(255, 255, 255));
 
 
     //////////////
@@ -192,34 +192,34 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
 
         //Блок создания границ при наведении//
         if (btnLab1.getGlobalBounds().contains(cursorPosition)) {
-            btnLab1.setOutlineColor(sf::Color(255, 140, 35));
+            btnLab1.setOutlineColor(sf::Color(255, 255, 255));
         }
         else {
-            btnLab1.setOutlineColor(sf::Color(70, 185, 135));
+            btnLab1.setOutlineColor(sf::Color(218, 165, 32));
         }
         if (btnLab2.getGlobalBounds().contains(cursorPosition)) {
-            btnLab2.setOutlineColor(sf::Color(255, 140, 35));
+            btnLab2.setOutlineColor(sf::Color(255, 255, 255));
         }
         else {
-            btnLab2.setOutlineColor(sf::Color(70, 185, 135));
+            btnLab2.setOutlineColor(sf::Color(218, 165, 32));
         }
         if (btnLab3.getGlobalBounds().contains(cursorPosition)) {
-            btnLab3.setOutlineColor(sf::Color(255, 140, 35));
+            btnLab3.setOutlineColor(sf::Color(255, 255, 255));
         }
         else {
-            btnLab3.setOutlineColor(sf::Color(70, 185, 135));
+            btnLab3.setOutlineColor(sf::Color(218, 165, 32));
         }
         if (btnLab4.getGlobalBounds().contains(cursorPosition)) {
-            btnLab4.setOutlineColor(sf::Color(255, 140, 35));
+            btnLab4.setOutlineColor(sf::Color(255, 255, 255));
         }
         else {
-            btnLab4.setOutlineColor(sf::Color(70, 185, 135));
+            btnLab4.setOutlineColor(sf::Color(218, 165, 32));
         }
         if (btnClick.getGlobalBounds().contains(cursorPosition)) {
-            btnClick.setOutlineColor(sf::Color(255, 140, 35));
+            btnClick.setOutlineColor(sf::Color(255, 255, 255));
         }
         else {
-            btnClick.setOutlineColor(sf::Color(70, 185, 135));
+            btnClick.setOutlineColor(sf::Color(218, 165, 32));
         }
         if (perezdacha.getElapsedTime().asSeconds() >= secundi) {
             ShowPerezdacha = false;
@@ -360,7 +360,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
         //Блок работы с выводом в окно//
         txtCounter.setString(L"Подготовленность: " + std::to_wstring(data.ClickCounterOAIP));
 
-        window.clear(sf::Color(16, 26, 24));
+        window.clear(sf::Color(15, 25, 45));
         window.draw(btnClick);
         window.draw(btnLab1);
         window.draw(btnLab2);
@@ -373,17 +373,17 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
         window.draw(txtLabor3);
         window.draw(txtLabor4);
         if (ShowFalse) {
-            window.clear(sf::Color(16, 26, 24));
+            window.clear(sf::Color(15, 25, 45));
             window.draw(btnRandQuest);
             window.draw(txtFalse);
         }
         if (ShowRandomQuest) {
-            window.clear(sf::Color(16, 26, 24));
+            window.clear(sf::Color(15, 25, 45));
             window.draw(btnRandQuest);
             window.draw(txtQuest);
         }
         if (ShowLab[0] || ShowLab[1] || ShowLab[2] || ShowLab[3]) {
-            window.clear(sf::Color(16, 26, 24));
+            window.clear(sf::Color(15, 25, 45));
             window.draw(btnRandQuest);
             txtQuest.setString(questLab.labs[activeLab][labStep].text);
             txtQuest.setPosition(500.f - txtQuest.getGlobalBounds().width / 2.f, 170.f);

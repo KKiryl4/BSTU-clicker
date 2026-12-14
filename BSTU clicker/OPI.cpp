@@ -11,7 +11,7 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
                 return;
             }
         }
-        window.clear(sf::Color(16, 26, 24));
+        window.clear(sf::Color(15, 25, 45));
         window.display();
     }
 }
