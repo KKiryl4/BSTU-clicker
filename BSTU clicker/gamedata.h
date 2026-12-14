@@ -3,7 +3,7 @@ struct GameData {
 	int ClickCounterAlows = 50;
     int ClickCounterOPI = 0;
     int ClickCounterKAR = 0;
-    int ClickCounterOAIP = 0;
+    int ClickCounterOAIP = 50;
     int ClickCounterLINAL = 0;
 };
 struct ALOWS {
@@ -946,6 +946,148 @@ struct QuestLINAL {
 a = (1, 2, 3) и b = (4, -1, 2)?)", 1 },
         { LR"(Чему равно расстояние от точки M(1, 2, 6)
 до плоскости 2x + 3y + 6z = 30?)", 1 }
+    };
+};
+
+struct OAIPlab {
+    sf::String text;
+    int correctOption;
+};
+struct QuestOAIPlab {
+    std::vector<std::vector<OAIPlab>> labs = {
+        {
+            //1 контрольная
+            { LR"(int b = 1;
+int a = 2;
+(--a) + (++b)
+Выберите верный ответ)", 3 },
+
+            { LR"(int a = 7;
+int b = 3;
+int c = a % b + a / b;
+Что будет записано в переменную c?)", 3 },
+
+            { LR"(int x = 5;
+int y = 2;
+int z = x++ * y;
+Чему равно значение переменной z после выполнения кода?)", 10 },
+
+            { LR"(int a = 4;
+int b = 6;
+int c = (a > b) ? a - b : b - a;
+Чему равно значение переменной c?)", 2 },
+
+            { LR"(int x = 0;
+int y = 5;
+int z = (x || y > 3) && !x;
+Чему равно значение переменной z?)", 1 }
+        },
+        {
+            //2 контрольная
+            { LR"(int sum = 0;
+for (int i = 1; i <= 5; i++) {
+    sum += i;
+}
+Что будет выведено в консоли?)", 15 },
+
+            { LR"(int n = 10;
+int count = 0;
+while (n > 1) {
+    n /= 2;
+    count++;
+}
+Чему равно значение переменной count?)", 3 },
+
+            { LR"(int sum = 0;
+for (int i = 0; i < 4; i++) {
+    sum += i * i;
+}
+Что будет выведено в консоли?)", 14 },
+
+            { LR"(int n = 3;
+int sum = 0;
+do {
+    n--;
+    sum += n;
+} while (n > 0);
+Чему равно значение переменной sum?)", 3 },
+
+            { LR"(int x = 5;
+if (x > 3) {
+    x += 2;
+}
+else {
+    x -= 2;
+}
+Что будет выведено в консоли?)", 7 }
+        },
+        {
+            //3 контрольная
+            { LR"(int arr[4] = {2, 4, 6, 8};
+int sum = arr[1] + arr[3];
+Чему равно значение переменной sum?)", 12 },
+
+            { LR"(int arr[5] = {1, 2, 3, 4, 5};
+int sum = 0;
+for (int i = 0; i < 5; i += 2) {
+    sum += arr[i];
+}
+Чему равно значение переменной sum?)", 9 },
+
+            { LR"(int arr[4] = {3, 1, 4, 1};
+int max = arr[0];
+for (int i = 1; i < 4; i++) {
+    if (arr[i] > max) {
+        max = arr[i];
+    }
+}
+Чему равно значение переменной max?)", 4 },
+
+            { LR"(char str[] = "CODE";
+int len = strlen(str);
+Что будет записано в переменную len?)", 4 },
+
+            { LR"(int arr[5] = {2, 4, 6, 8, 10};
+int count = 0;
+for (int i = 0; i < 5; i++) {
+    if (arr[i] % 4 == 0) {
+        count++;
+    }
+}
+Чему равно значение переменной count?)", 2 }
+        },
+        { 
+           //4 контрольная
+            { LR"(int Calculate(int x) {
+    return x * 2 + 1;
+}
+int result = Calculate(4);
+Чему равно значение переменной result?)", 9 },
+
+            { LR"(void Change(int& x) {
+    x += 3;
+}
+int a = 5;
+Change(a);
+Чему равно значение переменной a?)", 8 },
+
+            { LR"(int x = 7;
+int* p = &x;
+*p += 2;
+Что будет выведено при выводе переменной x?)", 9 },
+
+            { LR"(int Sum(int a, int b = 4) {
+    return a + b;
+}
+int result = Sum(3);
+Чему равно значение переменной result?)", 7 },
+
+            { LR"(int* p = new int(5);
+*p = *p * 3;
+int result = *p;
+delete p;
+Чему равно значение переменной result?)", 15 }
+        }
     };
 };
 
