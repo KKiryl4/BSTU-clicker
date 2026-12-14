@@ -41,10 +41,38 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
     nocorrectMus.setVolume(30.f); //Громкость от 0 до 100
 
     sf::Music backgroundMus;
-    backgroundMus.openFromFile("OAIPex.mp3");
+    backgroundMus.openFromFile("OAIP_Emotion_Level_1.mp3");
     backgroundMus.setLoop(true); // Музыка играет по кругу
     backgroundMus.setVolume(20.f); // Фоновая громкость
-    backgroundMus.play(); // Запуск фоновой музыки
+
+    sf::Music lab2Mus;
+    lab2Mus.openFromFile("OAIP_Emotion_Level_2.mp3");
+    lab2Mus.setLoop(true);
+    lab2Mus.setVolume(20.f);
+
+    sf::Music lab4Mus;
+    lab4Mus.openFromFile("OAIP_Emotion_Level_3.mp3");
+    lab4Mus.setLoop(true);
+    lab4Mus.setVolume(20.f);
+
+    backgroundMus.play();
+    //Смена музыки при сдаче 2 и 5 контрольных
+    auto ChangeMusic = [&](int lab) {
+        backgroundMus.stop();
+        lab2Mus.stop();
+        lab4Mus.stop();
+
+        if (lab == 2) {
+            lab2Mus.play();
+        }
+        else if (lab == 4) {
+            lab4Mus.play();
+        }
+        else {
+            backgroundMus.play();
+        }
+        };
+
     //Загрузка шрифтов//
 
     sf::Font font;
@@ -272,6 +300,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
                         userInput = "";
                         txtInput.setString("");
                         ShowLab[1] = true;
+                        ChangeMusic(2);
                     }
                     if (btnLab3.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
                         data.ClickCounterOAIP -= 5;
@@ -279,6 +308,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
                         userInput = "";
                         txtInput.setString("");
                         ShowLab[2] = true;
+
                     }
                     if (btnLab4.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
                         data.ClickCounterOAIP -= 5;
@@ -286,6 +316,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
                         userInput = "";
                         txtInput.setString("");
                         ShowLab[3] = true;
+                        ChangeMusic(4);
                     }
                 }
             }
