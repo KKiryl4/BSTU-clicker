@@ -71,7 +71,7 @@ int main() {
 	txtOAIP.setFillColor(sf::Color(255, 253, 230));
 
 	sf::Text txtLINAL(L"ЛИНАЛ", font, 30);
-	txtLINAL.setPosition(490.f - txtLINAL.getGlobalBounds().width / 2.f, 540.f);
+	txtLINAL.setPosition(500.f - txtLINAL.getGlobalBounds().width / 2.f, 540.f);
 	txtLINAL.setFillColor(sf::Color(255, 253, 230));
 
 
