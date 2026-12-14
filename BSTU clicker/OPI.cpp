@@ -97,7 +97,7 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
     txtLabor4.setPosition(845.f - txtLabor4.getGlobalBounds().width / 2.f, 275.f);
     txtLabor4.setFillColor(sf::Color(255, 255, 255));
 
-    sf::Text txtCounter(L"Процент подготовленности: " + std::to_wstring(data.ClickCounterAlows) + L"%", font, 18);
+    sf::Text txtCounter(L"Подготовленность: " + std::to_wstring(data.ClickCounterAlows), font, 18);
     txtCounter.setPosition(500.f - txtCounter.getGlobalBounds().width / 2.f, 60.f);
     txtCounter.setFillColor(sf::Color(255, 255, 255));
 
