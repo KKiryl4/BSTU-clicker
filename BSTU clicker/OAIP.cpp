@@ -381,5 +381,5 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
         window.display();
 
         //////////////
-    }
+    } 
 }
