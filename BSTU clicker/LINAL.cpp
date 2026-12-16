@@ -22,6 +22,27 @@ void runLINAL(sf::RenderWindow& window, GameData& data) {
 
     //////////////
 
+    sf::Music clickMus; //Переменная для музыки
+    clickMus.openFromFile("nosehonk.mp3");
+    clickMus.setLoop(false); //Музыка играет по кругу
+    clickMus.setVolume(30.f); //Громкость от 0 до 100
+
+    sf::Music correctMus; //Переменная для музыки
+    correctMus.openFromFile("kidcheer.mp3");
+    correctMus.setLoop(false); //Музыка играет по кругу
+    correctMus.setVolume(30.f); //Громкость от 0 до 100
+
+    sf::Music nocorrectMus; //Переменная для музыки
+    nocorrectMus.openFromFile("bruh.mp3");
+    nocorrectMus.setLoop(false); //Музыка играет по кругу
+    nocorrectMus.setVolume(30.f); //Громкость от 0 до 100
+
+    sf::Music backgroundMus;
+    backgroundMus.openFromFile("ArabianLinal.mp3");
+    backgroundMus.setLoop(true); // Музыка играет по кругу
+    backgroundMus.setVolume(20.f); // Фоновая громкость
+    backgroundMus.play(); // Запуск фоновой музыки
+
 
     //Загрузка шрифтов//
 
@@ -168,6 +189,7 @@ void runLINAL(sf::RenderWindow& window, GameData& data) {
             }
             if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) { //Все действия связанные с нажатием левой кнопки мыши
                 if (btnClick.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
+                    clickMus.play();
                     ShowRandomQuest = true;
                     RandomQuest = dist(gen);
                     txtQuest.setString(questData.linal[RandomQuest].text);
@@ -216,6 +238,7 @@ void runLINAL(sf::RenderWindow& window, GameData& data) {
                             ShowRandomQuest = false;
                             ShowFalse = true;
                             perezdacha.restart();
+                            nocorrectMus.play();
                         }
                     }
                 }
