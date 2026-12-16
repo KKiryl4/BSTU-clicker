@@ -206,12 +206,14 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
                         userInput = "";
                         txtInput.setString("");
                         correctMus.play();
+                        labStep++;
+                        if (labStep >= currentVector.size()) {
+                            ShowLab[activeLab] = false;
+                            Lab[activeLab] = true;
+                            activeLab = -1;
+                            labStep = 0;
 
-                        // Правильный ответ — окно лабы закрывается
-                        ShowLab[activeLab] = false;
-                        Lab[activeLab] = true;
-                        activeLab = -1;
-                        labStep = 0;
+                        }
                     }
                     else {
                         userInput = "";
