@@ -4,7 +4,7 @@ struct GameData {
     int ClickCounterOPI = 50;
     int ClickCounterKAR = 0;
     int ClickCounterOAIP = 50;
-    int ClickCounterLINAL = 0;
+    int ClickCounterLINAL = 50;
 };
 struct ALOWS {
     sf::String text;
