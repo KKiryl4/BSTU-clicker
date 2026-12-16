@@ -1,46 +1,50 @@
 #include "moduls.h"
+#include <algorithm>
+#include <random>
+
 void runOPI(sf::RenderWindow& window, GameData& data) {
 
-    //Переменные для работы//
-    QuestOPI questData; //Подключаю вопросы из gamedata
+    // Переменные для работы
+    QuestOPI questData;
     QuestOPIlab questLab;
-    static std::mt19937 gen(std::random_device{}()); //Создание генератора рандомных чисел для вопросов
-    std::uniform_int_distribution<> dist(0, questData.krOPI.size() - 1);
-    int RandomQuest = 0; //Переменная для вывода рандомного вопроса
-    float radius = 110.f; //Радиус для кнопки
-    bool Lab[4] = { false, false, false, false };
-    bool ShowLab[4] = { false, false, false, false }; //Массив для вывода лабораторной
-    bool ShowRandomQuest = false; //Переменная отвечающая за вывод рандомного тест вопроса при нажатии
-    bool ShowPerezdacha = false; //Вывод пересдачи лабы или экзамена
-    bool ShowFalse = false; //Вывод сообщения о неправильном ответе
-    const float secundi = 2.0f; //Время показа сообщения о пересдаче
-    sf::Clock perezdacha; //Создание таймера для подсчета времени вывода сообщения о пересдаче
-    sf::Event event; //Переменная для обработки действий пользователя
-    int labStep = 0;
-    int activeLab = 0;
+    static std::mt19937 gen(std::random_device{}());
+    std::uniform_int_distribution<> dist(0, questData.labsOPI.size() - 1);
+    int RandomQuest = 0;
+    float radius = 110.f;
 
-    //Шрифты
+    bool Lab[4] = { false, false, false, false };
+    bool ShowLab[4] = { false, false, false, false };
+    bool ShowRandomQuest = false;
+    bool ShowFalse = false;
+
+    const float secundi = 2.0f;
+    sf::Clock perezdacha;
+    sf::Event event;
+
+    int labStep = 0;
+    int activeLab = -1; // ВАЖНО: -1, чтобы лаба не была активна сразу при старте
+
+    // Шрифты
     sf::Font font;
     font.loadFromFile("Montserrat.ttf");
 
-    //Добавление музыки
-    sf::Music clickMus; //Переменная для музыки
+    // Музыка
+    sf::Music clickMus;
     clickMus.openFromFile("nosehonk.mp3");
-    clickMus.setLoop(false); //Музыка играет по кругу
-    clickMus.setVolume(30.f); //Громкость от 0 до 100
+    clickMus.setLoop(false);
+    clickMus.setVolume(30.f);
 
-    sf::Music correctMus; //Переменная для музыки
+    sf::Music correctMus;
     correctMus.openFromFile("kidcheer.mp3");
-    correctMus.setLoop(false); //Музыка играет по кругу
-    correctMus.setVolume(30.f); //Громкость от 0 до 100
+    correctMus.setLoop(false);
+    correctMus.setVolume(30.f);
 
-    sf::Music nocorrectMus; //Переменная для музыки
+    sf::Music nocorrectMus;
     nocorrectMus.openFromFile("bruh.mp3");
-    nocorrectMus.setLoop(false); //Музыка играет по кругу
-    nocorrectMus.setVolume(30.f); //Громкость от 0 до 100
+    nocorrectMus.setLoop(false);
+    nocorrectMus.setVolume(30.f);
 
-
-    // добавление кнопок
+    // Кнопки
     sf::CircleShape btnClick(radius);
     btnClick.setOrigin(radius, radius);
     btnClick.setPosition(150.f, 650.f);
@@ -90,9 +94,7 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
     inputBox.setOutlineThickness(2.f);
     inputBox.setOutlineColor(sf::Color(218, 165, 32));
 
-
-
-    //Блок для создание текста//
+    // Тексты
     sf::Text txtTraining(L"Готовиться к лабораторной", font, 18);
     txtTraining.setPosition(150.f - txtTraining.getGlobalBounds().width / 2.f, 500.f);
     txtTraining.setFillColor(sf::Color(255, 255, 255));
@@ -125,11 +127,11 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
     txtFalse.setPosition(500.f - txtFalse.getGlobalBounds().width / 2.f, 240.f);
     txtFalse.setFillColor(sf::Color::Red);
 
-    sf::Text txtQuest(questData.krOPI[RandomQuest].text, font, 16);
+    sf::Text txtQuest(questData.labsOPI[RandomQuest].text, font, 16);
     txtQuest.setPosition(500.f - txtQuest.getGlobalBounds().width / 2.f, 170.f);
     txtQuest.setFillColor(sf::Color(255, 255, 255));
 
-    std::string userInput = "";
+    sf::String userInput = "";
     sf::Text txtInput;
     txtInput.setFont(font);
     txtInput.setCharacterSize(20);
@@ -140,84 +142,76 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
     txtSDAL.setPosition(845.f - txtSDAL.getGlobalBounds().width / 2.f, 55.f);
     txtSDAL.setFillColor(sf::Color(255, 255, 255));
 
-
-
-
-
-
-
-
-    //Главный цикл
+    // Главный цикл
     while (window.isOpen()) {
-        sf::Vector2f cursorPosition = window.mapPixelToCoords(sf::Mouse::getPosition(window)); //Переменная которая записывает всю информацию про курсор
+        sf::Vector2f cursorPosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
 
-        //Блок создания границ при наведении
-        if (btnLab1.getGlobalBounds().contains(cursorPosition)) {
-            btnLab1.setOutlineColor(sf::Color(255, 255, 255));
-        }
-        else {
-            btnLab1.setOutlineColor(sf::Color(218, 165, 32));
-        }
-        if (btnLab2.getGlobalBounds().contains(cursorPosition)) {
-            btnLab2.setOutlineColor(sf::Color(255, 255, 255));
-        }
-        else {
-            btnLab2.setOutlineColor(sf::Color(218, 165, 32));
-        }
-        if (btnLab3.getGlobalBounds().contains(cursorPosition)) {
-            btnLab3.setOutlineColor(sf::Color(255, 255, 255));
-        }
-        else {
-            btnLab3.setOutlineColor(sf::Color(218, 165, 32));
-        }
-        if (btnLab4.getGlobalBounds().contains(cursorPosition)) {
-            btnLab4.setOutlineColor(sf::Color(255, 255, 255));
-        }
-        else {
-            btnLab4.setOutlineColor(sf::Color(218, 165, 32));
-        }
-        if (btnClick.getGlobalBounds().contains(cursorPosition)) {
-            btnClick.setOutlineColor(sf::Color(255, 255, 255));
-        }
-        else {
-            btnClick.setOutlineColor(sf::Color(218, 165, 32));
-        }
+        // Подсветка кнопок
+        btnLab1.setOutlineColor(btnLab1.getGlobalBounds().contains(cursorPosition) ? sf::Color::White : sf::Color(218, 165, 32));
+        btnLab2.setOutlineColor(btnLab2.getGlobalBounds().contains(cursorPosition) ? sf::Color::White : sf::Color(218, 165, 32));
+        btnLab3.setOutlineColor(btnLab3.getGlobalBounds().contains(cursorPosition) ? sf::Color::White : sf::Color(218, 165, 32));
+        btnLab4.setOutlineColor(btnLab4.getGlobalBounds().contains(cursorPosition) ? sf::Color::White : sf::Color(218, 165, 32));
+        btnClick.setOutlineColor(btnClick.getGlobalBounds().contains(cursorPosition) ? sf::Color::White : sf::Color(218, 165, 32));
+
         if (perezdacha.getElapsedTime().asSeconds() >= secundi) {
-            ShowPerezdacha = false;
+            ShowFalse = false;
         }
 
-       
-        //Блок обработки действий
+        // Обработка событий
         while (window.pollEvent(event)) {
 
-            if (activeLab != -1) {
-                auto& currentVector = questLab.labsOPI[activeLab];
+            if (event.type == sf::Event::Closed) {
+                window.close();
+                return;
+            }
+
+            // Ввод ответа в лабораторной
+            if (activeLab != -1 && ShowLab[activeLab]) {
+                auto& currentVector = questLab.krOPI[activeLab];
 
                 if (event.type == sf::Event::TextEntered) {
-                    if (event.text.unicode >= '0' && event.text.unicode <= '9' && userInput.size() < 9) {
-                        userInput += static_cast<char>(event.text.unicode);
+                    sf::Uint32 c = event.text.unicode;
+                    bool isLatin = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+                    bool isCyrill = (c >= 0x0410 && c <= 0x044F) || c == 0x0401 || c == 0x0451;
+                    bool isDigit = (c >= '0' && c <= '9');
+                    bool isSpace = (c == ' ');
+
+                    if ((isLatin || isCyrill || isDigit || isSpace) && userInput.getSize() < 30) {
+                        userInput += c;
                     }
-                    else if (event.text.unicode == '\b' && !userInput.empty()) {
-                        userInput.pop_back();
+                    else if (c == 8 && !userInput.isEmpty()) {
+                        userInput.erase(userInput.getSize() - 1);
                     }
                     txtInput.setString(userInput);
                 }
 
-                if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Enter && !userInput.empty()) {
-                    int answer = std::stoi(userInput);
+                if (event.type == sf::Event::KeyPressed &&
+                    event.key.code == sf::Keyboard::Enter &&
+                    !userInput.isEmpty()) {
 
-                    if (answer == currentVector[labStep].correctOption) {
+                    sf::String answer = userInput;
+
+                    auto toLower = [](sf::String s) {
+                        for (std::size_t i = 0; i < s.getSize(); ++i) {
+                            sf::Uint32 ch = s[i];
+                            if (ch >= 'A' && ch <= 'Z') ch += 32;
+                            else if (ch >= 0x0410 && ch <= 0x042F) ch += 32;
+                            else if (ch == 0x0401) ch = 0x0451;
+                            s[i] = ch;
+                        }
+                        return s;
+                        };
+
+                    if (toLower(answer) == toLower(currentVector[labStep].correctOption)) {
                         userInput = "";
                         txtInput.setString("");
-                        labStep++;
+                        correctMus.play();
 
-
-                        if (labStep >= currentVector.size()) {
-                            ShowLab[activeLab] = false;
-                            Lab[activeLab] = true;
-                            activeLab = -1;
-                            labStep = 0;
-                        }
+                        // Правильный ответ — окно лабы закрывается
+                        ShowLab[activeLab] = false;
+                        Lab[activeLab] = true;
+                        activeLab = -1;
+                        labStep = 0;
                     }
                     else {
                         userInput = "";
@@ -232,55 +226,47 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
                 }
             }
 
-            if (event.type == sf::Event::Closed) {
-                window.close();
-                return;
-            }
-            if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) { //Все действия связанные с нажатием левой кнопки мыши
-                if (btnClick.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
+            // Клик мышью
+            if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
+                // Рандомный вопрос
+                if (btnClick.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse && activeLab == -1) {
                     clickMus.play();
                     ShowRandomQuest = true;
                     RandomQuest = dist(gen);
-                    txtQuest.setString(questData.krOPI[RandomQuest].text);
+                    txtQuest.setString(questData.labsOPI[RandomQuest].text);
                     txtQuest.setPosition(500.f - txtQuest.getGlobalBounds().width / 2.f, 170.f);
-
                 }
-                if (data.ClickCounterOPI >= 5) { //Возможность сдать любую лабу при достижении 5 кликов
-                    if (btnLab1.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse && Lab[0] == false) {
-                        ShowLab[0] = true;
-                        activeLab = 0;
-                        userInput = "";
-                        txtInput.setString("");
-                        data.ClickCounterOPI -= 5;
-                    }
-                    if (btnLab2.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
-                        data.ClickCounterOPI -= 5;
-                        activeLab = 1;
-                        userInput = "";
-                        txtInput.setString("");
-                        ShowLab[1] = true;
-                    }
-                    if (btnLab3.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
-                        data.ClickCounterOPI -= 5;
-                        activeLab = 2;
-                        userInput = "";
-                        txtInput.setString("");
-                        ShowLab[2] = true;
-                    }
-                    if (btnLab4.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse) {
-                        data.ClickCounterOPI -= 5;
-                        activeLab = 3;
-                        userInput = "";
-                        txtInput.setString("");
-                        ShowLab[3] = true;
+
+                // Сдача лабы при наличии 5 очков
+                if (data.ClickCounterOPI >= 5 && !ShowRandomQuest && !ShowFalse && activeLab == -1) {
+                    int labIndex = -1;
+                    if (btnLab1.getGlobalBounds().contains(cursorPosition) && !Lab[0]) labIndex = 0;
+                    if (btnLab2.getGlobalBounds().contains(cursorPosition) && !Lab[1]) labIndex = 1;
+                    if (btnLab3.getGlobalBounds().contains(cursorPosition) && !Lab[2]) labIndex = 2;
+                    if (btnLab4.getGlobalBounds().contains(cursorPosition) && !Lab[3]) labIndex = 3;
+
+                    if (labIndex != -1) {
+                        bool canOpen = (labIndex == 0) || Lab[labIndex - 1];
+                        if (canOpen && labIndex < (int)questLab.krOPI.size() && !questLab.krOPI[labIndex].empty()) {
+                            data.ClickCounterOPI -= 5;
+                            activeLab = labIndex;
+                            labStep = 0;
+                            std::shuffle(questLab.krOPI[activeLab].begin(), questLab.krOPI[activeLab].end(), gen);
+                            userInput = "";
+                            txtInput.setString("");
+                            ShowLab[activeLab] = true;
+                        }
                     }
                 }
             }
-            if (!ShowRandomQuest && !ShowLab[0] && !ShowLab[1] && !ShowLab[2] && !ShowLab[3]) {
+
+            if (activeLab == -1 && !ShowRandomQuest && !Lab[0] && !Lab[1] && !Lab[2] && !Lab[3]) {
                 if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
                     return;
                 }
             }
+
+            // Ответ на случайный вопрос (клавиши 1–4)
             if (ShowRandomQuest) {
                 if (event.type == sf::Event::KeyPressed) {
                     int pressedKey = 0;
@@ -290,7 +276,7 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
                     if (event.key.code == sf::Keyboard::Num4) pressedKey = 4;
 
                     if (pressedKey != 0) {
-                        if (pressedKey == questData.krOPI[RandomQuest].correctOption) {
+                        if (pressedKey == questData.labsOPI[RandomQuest].correctOption) {
                             correctMus.play();
                             data.ClickCounterOPI += 1;
                             ShowRandomQuest = false;
@@ -306,16 +292,13 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
                 }
             }
         }
+
         if (perezdacha.getElapsedTime().asSeconds() >= 2.0f) {
             ShowFalse = false;
         }
 
-        /////////////
-
-
-        //Блок работы с выводом в окно//
+        // Отрисовка
         txtCounter.setString(L"Подготовленность: " + std::to_wstring(data.ClickCounterOPI));
-
         window.clear(sf::Color(15, 25, 45));
         window.draw(btnClick);
         window.draw(btnLab1);
@@ -328,33 +311,36 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
         window.draw(txtLabor2);
         window.draw(txtLabor3);
         window.draw(txtLabor4);
+
         if (ShowFalse) {
             window.clear(sf::Color(15, 25, 45));
             window.draw(btnRandQuest);
             window.draw(txtFalse);
         }
+
         if (ShowRandomQuest) {
             window.clear(sf::Color(15, 25, 45));
             window.draw(btnRandQuest);
             window.draw(txtQuest);
         }
-        if (ShowLab[0] || ShowLab[1] || ShowLab[2] || ShowLab[3]) {
+
+        if (activeLab != -1 && ShowLab[activeLab]) {
             window.clear(sf::Color(15, 25, 45));
             window.draw(btnRandQuest);
-            txtQuest.setString(questLab.labsOPI[activeLab][labStep].text);
+            txtQuest.setString(questLab.krOPI[activeLab][labStep].text);
             txtQuest.setPosition(500.f - txtQuest.getGlobalBounds().width / 2.f, 170.f);
             window.draw(txtQuest);
             window.draw(inputBox);
             window.draw(txtInput);
         }
-        if (!ShowLab[0] && !ShowLab[1] && !ShowLab[2] && !ShowLab[3] && !ShowRandomQuest && !ShowFalse) {
-            sf::RectangleShape* labButtons[4] = { &btnLab1, &btnLab2, &btnLab3, &btnLab4 };
 
+        // Отметки "Сдано"
+        if (activeLab == -1 && !ShowRandomQuest && !ShowFalse) {
+            sf::RectangleShape* labButtons[4] = { &btnLab1, &btnLab2, &btnLab3, &btnLab4 };
             for (int i = 0; i < 4; i++) {
                 if (Lab[i]) {
                     sf::FloatRect btnBounds = labButtons[i]->getGlobalBounds();
                     sf::FloatRect txtBounds = txtSDAL.getGlobalBounds();
-
                     txtSDAL.setPosition(
                         btnBounds.left + (btnBounds.width - txtBounds.width) / 2.f,
                         btnBounds.top + (btnBounds.height - txtBounds.height) / 2.f + 20.f
@@ -364,9 +350,6 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
             }
         }
 
-
         window.display();
-
-        //////////////
     }
 }
