@@ -224,7 +224,7 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
                         ShowFalse = true;
                         perezdacha.restart();
                         nocorrectMus.play();
-                    }
+                    } 
                 }
             }
 
