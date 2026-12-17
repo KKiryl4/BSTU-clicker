@@ -12,7 +12,6 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
     std::uniform_int_distribution<> dist(0, questData.oaip.size() - 1);
     int RandomQuest = 0; //Переменная для вывода рандомного вопроса
     float radius = 110.f; //Радиус для кнопки
-    bool Lab[4] = { false, false, false, false };
     bool ShowLab[4] = { false, false, false, false }; //Массив для вывода лабораторной
     bool ShowRandomQuest = false; //Переменная отвечающая за вывод рандомного тест вопроса при нажатии
     bool ShowPerezdacha = false; //Вывод пересдачи лабы или экзамена
@@ -227,7 +226,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
 
                         if (labStep >= currentVector.size()) {
                             ShowLab[activeLab] = false;
-                            Lab[activeLab] = true;
+                            data.LabOAIP[activeLab] = true;
                             activeLab = -1;
                             labStep = 0;
                         }
@@ -259,7 +258,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
 
                 }
                 if (data.ClickCounterOAIP >= 5) { //Возможность сдать любую лабу при достижении 5 кликов
-                    if (btnLab1.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse && Lab[0] == false) {
+                    if (btnLab1.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse && data.LabOAIP[0] == false) {
                         ShowLab[0] = true;
                         activeLab = 0;
                         userInput = "";
@@ -364,7 +363,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
             sf::RectangleShape* labButtons[4] = { &btnLab1, &btnLab2, &btnLab3, &btnLab4 };
 
             for (int i = 0; i < 4; i++) {
-                if (Lab[i]) {
+                if (data.LabOAIP[i]) {
                     sf::FloatRect btnBounds = labButtons[i]->getGlobalBounds();
                     sf::FloatRect txtBounds = txtSDAL.getGlobalBounds();
 

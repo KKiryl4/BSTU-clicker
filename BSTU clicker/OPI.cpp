@@ -12,7 +12,6 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
     int RandomQuest = 0;
     float radius = 110.f;
 
-    bool Lab[4] = { false, false, false, false };
     bool ShowLab[4] = { false, false, false, false };
     bool ShowRandomQuest = false;
     bool ShowFalse = false;
@@ -209,7 +208,7 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
                         labStep++;
                         if (labStep >= currentVector.size()) {
                             ShowLab[activeLab] = false;
-                            Lab[activeLab] = true;
+                            data.LabOPI[activeLab] = true;
                             activeLab = -1;
                             labStep = 0;
 
@@ -242,13 +241,13 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
                 // Сдача лабы при наличии 5 очков
                 if (data.ClickCounterOPI >= 5 && !ShowRandomQuest && !ShowFalse && activeLab == -1) {
                     int labIndex = -1;
-                    if (btnLab1.getGlobalBounds().contains(cursorPosition) && !Lab[0]) labIndex = 0;
-                    if (btnLab2.getGlobalBounds().contains(cursorPosition) && !Lab[1]) labIndex = 1;
-                    if (btnLab3.getGlobalBounds().contains(cursorPosition) && !Lab[2]) labIndex = 2;
-                    if (btnLab4.getGlobalBounds().contains(cursorPosition) && !Lab[3]) labIndex = 3;
+                    if (btnLab1.getGlobalBounds().contains(cursorPosition) && !data.LabOPI[0]) labIndex = 0;
+                    if (btnLab2.getGlobalBounds().contains(cursorPosition) && !data.LabOPI[1]) labIndex = 1;
+                    if (btnLab3.getGlobalBounds().contains(cursorPosition) && !data.LabOPI[2]) labIndex = 2;
+                    if (btnLab4.getGlobalBounds().contains(cursorPosition) && !data.LabOPI[3]) labIndex = 3;
 
                     if (labIndex != -1) {
-                        bool canOpen = (labIndex == 0) || Lab[labIndex - 1];
+                        bool canOpen = (labIndex == 0) || data.LabOPI[labIndex - 1];
                         if (canOpen && labIndex < (int)questLab.krOPI.size() && !questLab.krOPI[labIndex].empty()) {
                             data.ClickCounterOPI -= 5;
                             activeLab = labIndex;
@@ -262,7 +261,7 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
                 }
             }
 
-            if (activeLab == -1 && !ShowRandomQuest && !Lab[0] && !Lab[1] && !Lab[2] && !Lab[3]) {
+            if (activeLab == -1 && !ShowRandomQuest) {
                 if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
                     return;
                 }
@@ -340,7 +339,7 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
         if (activeLab == -1 && !ShowRandomQuest && !ShowFalse) {
             sf::RectangleShape* labButtons[4] = { &btnLab1, &btnLab2, &btnLab3, &btnLab4 };
             for (int i = 0; i < 4; i++) {
-                if (Lab[i]) {
+                if (data.LabOPI[i]) {
                     sf::FloatRect btnBounds = labButtons[i]->getGlobalBounds();
                     sf::FloatRect txtBounds = txtSDAL.getGlobalBounds();
                     txtSDAL.setPosition(

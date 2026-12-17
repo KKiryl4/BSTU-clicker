@@ -11,8 +11,7 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     static std::mt19937 gen(std::random_device{}()); //Создание генератора рандомных чисел для вопросов
     std::uniform_int_distribution<> dist(0, questData.alows.size() - 1);
     int RandomQuest = 0; //Переменная для вывода рандомного вопроса
-    float radius = 110.f; //Радиус для кнопки
-    bool Lab[4] = { false, false, false, false}; 
+    float radius = 110.f; //Радиус для кнопки 
     bool ShowLab[4] = { false, false, false, false }; //Массив для вывода лабораторной
     bool ShowRandomQuest = false; //Переменная отвечающая за вывод рандомного тест вопроса при нажатии
     bool ShowPerezdacha = false; //Вывод пересдачи лабы или экзамена
@@ -222,7 +221,7 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
                         
                         if (labStep >= currentVector.size()) {
                             ShowLab[activeLab] = false;
-                            Lab[activeLab] = true;
+                            data.LabALOWS[activeLab] = true;
                             activeLab = -1;
                             labStep = 0;
                         }
@@ -254,7 +253,7 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
                     
                 }
                 if (data.ClickCounterAlows >= 5) { //Возможность сдать любую лабу при достижении 5 кликов
-                    if (btnLab1.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse && Lab[0] == false) {
+                    if (btnLab1.getGlobalBounds().contains(cursorPosition) && !ShowRandomQuest && !ShowFalse && data.LabALOWS[0] == false) {
                         ShowLab[0] = true;
                         activeLab = 0;
                         userInput = "";         
@@ -359,7 +358,7 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
             sf::RectangleShape* labButtons[4] = { &btnLab1, &btnLab2, &btnLab3, &btnLab4 };
 
             for (int i = 0; i < 4; i++) {
-                if (Lab[i]) {
+                if (data.LabALOWS[i]) {
                     sf::FloatRect btnBounds = labButtons[i]->getGlobalBounds();
                     sf::FloatRect txtBounds = txtSDAL.getGlobalBounds();
 

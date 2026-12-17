@@ -26,7 +26,6 @@ void runKAR(sf::RenderWindow& window, GameData& data) {
     std::uniform_int_distribution<> dist(0, questData.kar.size() - 1);
     int RandomQuest = 0; //Переменная для вывода рандомного вопроса
     float radius = 110.f; //Радиус для кнопки
-    bool Lab[4] = { false, false, false, false };
     bool ShowLab[4] = { false, false, false, false }; //Массив для вывода контрольной
     bool ShowRandomQuest = false; //Вывод рандомного вопроса при нажатии
     bool ShowFalse = false; //Вывод сообщения о неправильном ответе
@@ -181,7 +180,7 @@ void runKAR(sf::RenderWindow& window, GameData& data) {
                         labStep++;
                         if (labStep >= currentVector.size()) {
                             ShowLab[activeLab] = false;
-                            Lab[activeLab] = true;
+                            data.LabKAR[activeLab] = true;
                             activeLab = -1;
                             labStep = 0;
                         }
@@ -210,12 +209,12 @@ void runKAR(sf::RenderWindow& window, GameData& data) {
                 //Контрольную можно открыть за 5 очков
                 if (data.ClickCounterKAR >= 5 && !ShowRandomQuest && !ShowFalse && activeLab == -1) {
                     int labIndex = -1;
-                    if (btnLab1.getGlobalBounds().contains(cursorPosition) && !Lab[0]) labIndex = 0;
-                    if (btnLab2.getGlobalBounds().contains(cursorPosition) && !Lab[1]) labIndex = 1;
-                    if (btnLab3.getGlobalBounds().contains(cursorPosition) && !Lab[2]) labIndex = 2;
-                    if (btnLab4.getGlobalBounds().contains(cursorPosition) && !Lab[3]) labIndex = 3;
+                    if (btnLab1.getGlobalBounds().contains(cursorPosition) && !data.LabKAR[0]) labIndex = 0;
+                    if (btnLab2.getGlobalBounds().contains(cursorPosition) && !data.LabKAR[1]) labIndex = 1;
+                    if (btnLab3.getGlobalBounds().contains(cursorPosition) && !data.LabKAR[2]) labIndex = 2;
+                    if (btnLab4.getGlobalBounds().contains(cursorPosition) && !data.LabKAR[3]) labIndex = 3;
                     if (labIndex != -1) {
-                        bool canOpen = (labIndex == 0) || Lab[labIndex - 1];
+                        bool canOpen = (labIndex == 0) || data.LabKAR[labIndex - 1];
                         if (canOpen && labIndex < (int)questLab.size() && !questLab[labIndex].empty()) {
                             data.ClickCounterKAR -= 5;
                             activeLab = labIndex;
@@ -227,7 +226,7 @@ void runKAR(sf::RenderWindow& window, GameData& data) {
                     }
                 }
             }
-            if (activeLab == -1 && !ShowRandomQuest && !Lab[0] && !Lab[1] && !Lab[2] && !Lab[3]) {
+            if (activeLab == -1 && !ShowRandomQuest) {
                 if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
                     return;
                 }
@@ -297,7 +296,7 @@ void runKAR(sf::RenderWindow& window, GameData& data) {
         if (activeLab == -1 && !ShowRandomQuest && !ShowFalse) {
             sf::RectangleShape* labButtons[4] = { &btnLab1, &btnLab2, &btnLab3, &btnLab4 };
             for (int i = 0; i < 4; i++) {
-                if (Lab[i]) {
+                if (data.LabKAR[i]) {
                     sf::FloatRect btnBounds = labButtons[i]->getGlobalBounds();
                     sf::FloatRect txtBounds = txtSDAL.getGlobalBounds();
                     txtSDAL.setPosition(

@@ -5,6 +5,11 @@ struct GameData {
     int ClickCounterKAR = 50;
     int ClickCounterOAIP = 50;
     int ClickCounterLINAL = 50;
+    bool LabALOWS[4] = { false, false, false, false };
+    bool LabKAR[4] = { false, false, false, false };
+    bool LabLINAL[4] = { false, false, false, false };
+    bool LabOAIP[4] = { false, false, false, false };
+    bool LabOPI[4] = { false, false, false, false };
 };
 struct ALOWS {
     sf::String text;
