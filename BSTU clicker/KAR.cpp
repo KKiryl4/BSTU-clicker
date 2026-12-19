@@ -84,20 +84,20 @@ void runKAR(sf::RenderWindow& window, GameData& data) {
     inputBox.setOutlineColor(sf::Color(218, 165, 32));
 
     //Блок для создание текста//
-    sf::Text txtTraining(L"Готовиться к контрольной", font, 18);
+    sf::Text txtTraining(L"Готовиться к лабораторной", font, 18);
     txtTraining.setPosition(150.f - txtTraining.getGlobalBounds().width / 2.f, 500.f);
     txtTraining.setFillColor(sf::Color(255, 255, 255));
-    sf::Text txtLabor1(L"Контрольная работа №1 ", font, 18);
+    sf::Text txtLabor1(L"Лабораторная работа №1 ", font, 18);
     txtLabor1.setPosition(845.f - txtLabor1.getGlobalBounds().width / 2.f, 30.f);
     txtLabor1.setFillColor(sf::Color(255, 255, 255));
-    sf::Text txtLabor2(L"Контрольная работа №2  ", font, 18);
+    sf::Text txtLabor2(L"Лабораторная работа №2  ", font, 18);
     txtLabor2.setPosition(845.f - txtLabor2.getGlobalBounds().width / 2.f, 115.f);
     txtLabor2.setFillColor(sf::Color(255, 255, 255));
-    sf::Text txtLabor3(L"Контрольная работа №3  ", font, 18);
+    sf::Text txtLabor3(L"Лабораторная работа №3  ", font, 18);
     txtLabor3.setPosition(845.f - txtLabor3.getGlobalBounds().width / 2.f, 195.f);
     txtLabor3.setFillColor(sf::Color(255, 255, 255));
 
-    sf::Text txtLabor4(L"Контрольная работа №4  ", font, 18);
+    sf::Text txtLabor4(L"Лабораторная работа №4  ", font, 18);
     txtLabor4.setPosition(845.f - txtLabor4.getGlobalBounds().width / 2.f, 275.f);
     txtLabor4.setFillColor(sf::Color(255, 255, 255));
     sf::Text txtCounter(L"Подготовленность: " + std::to_wstring(data.ClickCounterKAR), font, 18);

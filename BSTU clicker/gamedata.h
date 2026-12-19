@@ -1,10 +1,10 @@
 #pragma once
 struct GameData {
-    int ClickCounterAlows = 50;
-    int ClickCounterOPI = 50;
-    int ClickCounterKAR = 50;
-    int ClickCounterOAIP = 50;
-    int ClickCounterLINAL = 50;
+    int ClickCounterAlows = 0;
+    int ClickCounterOPI = 0;
+    int ClickCounterKAR = 0;
+    int ClickCounterOAIP = 0;
+    int ClickCounterLINAL = 0;
     bool LabALOWS[4] = { false, false, false, false };
     bool LabKAR[4] = { false, false, false, false };
     bool LabLINAL[4] = { false, false, false, false };
