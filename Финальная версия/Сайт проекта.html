@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BSTU clicker (BSTU life) — Отчет по проекту</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #22c55e;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .badge { background: var(--surface-light); color: var(--text); padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.85rem; margin-left: 0.5rem; }
+
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    nav a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    nav a:hover { color: var(--text); }
+
+    .btn-nav { background: var(--accent); color: #0f172a !important; font-weight: 600; padding: 0.45rem 0.9rem; border-radius: 6px; }
+    .btn-nav:hover { background: var(--accent-hover); color: #fff !important; }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+    section {
+      margin-bottom: 3rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--accent); }
+    h2 { font-size: 1.5rem; margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); color: #fff; }
+    h3 { font-size: 1.15rem; margin: 1.25rem 0 0.5rem; color: var(--accent); }
+    p { margin-bottom: 1rem; color: #e2e8f0; }
+    ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; color: #e2e8f0; }
+    li { margin-bottom: 0.4rem; }
+
+    code {
+      background: var(--bg);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: "Fira Code", Consolas, monospace;
+      font-size: 0.9em;
+      color: #7dd3fc;
+    }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .meta-card { background: var(--bg); padding: 1rem 1.25rem; border-radius: 8px; border: 1px solid var(--border); }
+    .meta-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .meta-value { font-weight: 600; font-size: 1.05rem; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg); color: var(--text-muted); font-weight: 600; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .score { font-weight: 700; color: var(--success); white-space: nowrap; }
+
+    .card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .info-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+    .info-card h3 { margin-top: 0; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
+    .btn { display: inline-block; padding: 0.75rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-secondary { background: var(--surface-light); color: var(--text); }
+    .btn-secondary:hover { background: #475569; }
+
+    footer { text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+
+    @media (max-width: 640px) {
+      th, td { padding: 0.65rem 0.5rem; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div>
+      <a href="#about" class="logo">BSTU clicker (BSTU life)</a>
+      <span class="badge">Лабораторная работа №12</span>
+    </div>
+    <nav>
+      <a href="#about">О проекте</a>
+      <a href="#team">Команда</a>
+      <a href="#stories">User Stories &amp; Use Cases</a>
+      <a href="#architecture">Архитектура</a>
+      <a href="#guide">Руководство</a>
+      <a href="#backlog">Release 2</a>
+      <a href="#download" class="btn-nav">Скачать .exe</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. О проекте -->
+  <section id="about">
+    <h1>BSTU clicker (BSTU life)</h1>
+    <p>Отчет по командному проекту, разработанному в рамках лабораторной работы №12 по методологии <strong>Agile / Scrum</strong> (спринт <code>Release1 / Sprint1</code>).</p>
+    <p>Интерактивная 2D-игра в жанре образовательного кликера-симулятора студенческой жизни БГТУ, разработанная на языке C++ с использованием графической библиотеки SFML.</p>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="meta-label">Название проекта</div>
+        <div class="meta-value">BSTU clicker (BSTU life)</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Дата начала работ</div>
+        <div class="meta-value">07.12.2026</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Дата завершения работ</div>
+        <div class="meta-value">21.12.2026 (2 недели)</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Технологии и ОС</div>
+        <div class="meta-value">C++, SFML, Visual Studio, Git / GitHub (Windows 10/11)</div>
+      </div>
+    </div>
+
+    <h3>Назначение, цель и концепция</h3>
+    <ul>
+      <li><strong>Назначение:</strong> Подготовка студентов 1-го курса к зачётам, лабораторным работам и экзаменам по учебным дисциплинам.</li>
+      <li><strong>Цель проекта:</strong> Изучить полный жизненный цикл разработки ПО, применить гибкую методологию Scrum в командной работе и создать модульное настольное приложение на C++ (SFML) с системой контроля версий GitHub.</li>
+      <li><strong>Основная концепция:</strong> Игрок выступает в роли студента, которому необходимо прокачивать уровень подготовленности по учебным дисциплинам (АЛОВС, ОАиП, КЯР, Линейная алгебра, ОПИ), отвечать на случайные теоретические вопросы, сдавать лабораторные работы с вводом точных ответов и избегать отправки на пересдачу.</li>
+    </ul>
+  </section>
+
+  <!-- 2. Команда и распределение ролей -->
+  <section id="team">
+    <h2>Организация командной работы (Scrum) и модули</h2>
+    <p>Разработка велась по методологии <strong>Scrum</strong> в рамках спринта <code>Release1 / Sprint1</code> с использованием удалённого репозитория GitHub и распределением задач по веткам.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Участник команды</th>
+          <th>Роль в Scrum</th>
+          <th>Разработанный модуль и зона ответственности</th>
+          <th>Оценка вклада</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Наркевич Аделина Сергеевна</strong></td>
+          <td>Product Owner</td>
+          <td>Постановка требований, приёмка спринта (<code>Release1</code>)</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>Каханчик Кирилл</strong></td>
+          <td>Scrum Master / Разработчик ядра и модуля АЛОВС</td>
+          <td>Координация команды, ведение репозитория, слияние веток (<code>main</code>), главный цикл <code>main.cpp</code>, структура вопросов и ответов <code>gamedata.h</code>, модуль <code>ALOWS.cpp</code> (система случайных вопросов, контрольные работы, звуковые эффекты)</td>
+          <td class="score">10 / 10</td>
+        </tr>
+        <tr>
+          <td><strong>Сидоров Роман</strong></td>
+          <td>Разработчик модуля КЯР</td>
+          <td>Модуль <code>KAR.cpp</code> (система лабораторных работ, система случайных вопросов, звуковые эффекты)</td>
+          <td class="score">7 / 10</td>
+        </tr>
+        <tr>
+          <td><strong>Татуйко Михаил</strong></td>
+          <td>Разработчик модуля ОАиП</td>
+          <td>Модуль <code>OAIP.cpp</code> (система случайных вопросов, система лабораторных работ, звуковые эффекты)</td>
+          <td class="score">10 / 10</td>
+        </tr>
+        <tr>
+          <td><strong>Пушняков Богдан</strong></td>
+          <td>Разработчик модуля ОПИ</td>
+          <td>Модуль <code>OPI.cpp</code> (система случайных вопросов, система лабораторных работ, звуковые эффекты)</td>
+          <td class="score">10 / 10</td>
+        </tr>
+        <tr>
+          <td><strong>Клакевич Михаил</strong></td>
+          <td>Разработчик модуля ЛИНАЛ</td>
+          <td>Модуль <code>LINAL.cpp</code> (система лабораторных работ, звуковые эффекты, система случайных вопросов)</td>
+          <td class="score">10 / 10</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <!-- 3. User Stories и Use Cases -->
+  <section id="stories">
+    <h2>Пользовательские истории (User Stories) и сценарии использования (Use Cases)</h2>
+
+    <h3>Пользовательские истории (User Stories)</h3>
+    <ul>
+      <li><strong>US-01:</strong> <em>Как</em> студент-игрок, <em>я хочу</em> нажимать на кнопку обучения в дисциплине, <em>для того чтобы</em> накапливать очки подготовленности, необходимые для допуска к лабораторным работам.</li>
+      <li><strong>US-02:</strong> <em>Как</em> студент-игрок, <em>я хочу</em> отвечать на случайные тестовые вопросы с помощью клавиш <code>1–4</code>, <em>для того чтобы</em> проверять свои знания по теории и быстрее повышать подготовленность.</li>
+      <li><strong>US-03:</strong> <em>Как</em> студент-игрок, <em>я хочу</em> открывать лабораторные работы (1–4) и вводить точный числовой ответ с клавиатуры, <em>для того чтобы</em> последовательно сдавать все задания и закрывать предмет.</li>
+      <li><strong>US-04:</strong> <em>Как</em> студент-игрок, <em>я хочу</em> видеть на главном экране статус «СДАНО» напротив пройденных лабораторных, <em>для того чтобы</em> отслеживать свой прогресс по дисциплине.</li>
+      <li><strong>US-05:</strong> <em>Как</em> пользователь приложения, <em>я хочу</em> слышать звуковой отклик при кликах, правильных ответах и ошибках, <em>для того чтобы</em> игровой процесс был наглядным и интерактивным.</li>
+    </ul>
+
+    <h3>Варианты использования (Use Cases)</h3>
+    <div class="card-list">
+      <div class="info-card">
+        <h3>UC-01: Накопление очков подготовленности (режим кликера)</h3>
+        <p><strong>Актор:</strong> Студент-игрок.<br>
+        <strong>Предусловие:</strong> Запущено приложение, выбрана одна из учебных дисциплин (АЛОВС, КАР, ОАиП, ОПИ, ЛИНАЛ).</p>
+        <ol>
+          <li>Игрок нажимает левой кнопкой мыши по кнопке обучения в интерфейсе дисциплины.</li>
+          <li>Система начисляет очки подготовленности, воспроизводит звуковой эффект клика и обновляет шкалу прогресса.</li>
+          <li>При достижении порогового значения подготовленности система разблокирует доступ к лабораторным / контрольным работам и случайным вопросам.</li>
+        </ol>
+        <p><strong>Результат:</strong> Уровень подготовленности повышен, открыт доступ к проверке знаний.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>UC-02: Прохождение случайного теоретического вопроса</h3>
+        <p><strong>Актор:</strong> Студент-игрок.<br>
+        <strong>Предусловие:</strong> Открыт модуль дисциплины, на экране отображается случайный вопрос из базы (<code>gamedata.h</code>) с 4 вариантами ответа.</p>
+        <ol>
+          <li>Игрок выбирает вариант ответа нажатием клавиши <code>1</code>, <code>2</code>, <code>3</code> или <code>4</code>.</li>
+          <li>Система сверяет выбранный вариант с правильным ответом из структуры данных.</li>
+          <li>При верном ответе система начисляет бонусные очки подготовленности, проигрывает звук успеха и загружает следующий вопрос.</li>
+        </ol>
+        <p><strong>Альтернативный сценарий:</strong> При выборе неверного варианта воспроизводится звук ошибки, бонусные очки не начисляются, состояние вопроса обновляется.<br>
+        <strong>Результат:</strong> Теоретические знания проверены, прогресс подготовленности обновлён.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>UC-03: Сдача лабораторной / контрольной работы</h3>
+        <p><strong>Актор:</strong> Студент-игрок.<br>
+        <strong>Предусловие:</strong> Накоплен достаточный уровень подготовленности для допуска к выбранной лабораторной работе (1–4).</p>
+        <ol>
+          <li>Игрок выбирает доступную лабораторную работу кликом левой кнопки мыши.</li>
+          <li>Система последовательно выводит 5 практических заданий из банка задач дисциплины.</li>
+          <li>Игрок вводит числовой ответ с клавиатуры (цифры <code>0–9</code>, редактирование через <code>Backspace</code>) и подтверждает ввод клавишей <code>Enter</code>.</li>
+          <li>После правильного ответа на все 5 вопросов система фиксирует успешную сдачу, возвращает в меню дисциплины и отображает статус <strong>«СДАНО»</strong>.</li>
+        </ol>
+        <p><strong>Альтернативный сценарий:</strong> При неверном ответе воспроизводится звук ошибки, студент отправляется на пересдачу (сброс текущей попытки и возврат в меню без статуса «СДАНО»).<br>
+        <strong>Результат:</strong> Лабораторная работа засчитана, прогресс сохранён в <code>GameData</code>.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>UC-04: Переключение между учебными дисциплинами</h3>
+        <p><strong>Актор:</strong> Студент-игрок.<br>
+        <strong>Предусловие:</strong> Приложение запущено, активно главное меню или окно одной из дисциплин.</p>
+        <ol>
+          <li>Игрок нажимает левой кнопкой мыши по кнопке выбора нужной дисциплины (АЛОВС, КАР, ОАиП, ОПИ или ЛИНАЛ).</li>
+          <li>Главный цикл (<code>main.cpp</code>) переключает активный игровой модуль, сохраняя текущий прогресс игрока в <code>GameData</code>.</li>
+          <li>Система отрисовывает интерфейс выбранной дисциплины с актуальными очками подготовленности и статусами лабораторных работ.</li>
+        </ol>
+        <p><strong>Результат:</strong> Активен выбранный учебный модуль без потери прогресса по остальным предметам.</p>
+      </div>
+    </div>
+  </section>
+  <!-- 4. Архитектура и спецификация данных -->
+  <section id="architecture">
+    <h2>Архитектура, модули и спецификация данных</h2>
+
+    <h3>Состав модулей проекта</h3>
+    <ol>
+      <li><code>main.cpp</code> и <code>moduls.h</code> — точка входа в приложение, инициализация окна SFML, хранение перечня вопросов и прогресса игрока (<code>GameData</code>), переключение между модулями дисциплин.</li>
+      <li><code>gamedata.h</code> — хранилище структур данных с базами вопросов для тестирования (<code>QuestALOWS</code>, <code>QuestKAR</code>, <code>QuestOAIP</code>, <code>QuestLINAL</code>, <code>QuestOPI</code>) и банков задач для лабораторных работ (<code>QuestALOWSlab</code>).</li>
+      <li><code>ALOWS.cpp</code> — модуль дисциплины «Арифметико-логические основы вычислительных систем» (кликер, случайные вопросы, 4 контрольные работы по 5 вопросов с ручным вводом ответа, звуки событий).</li>
+      <li><code>OAIP.cpp</code> — модуль дисциплины «Основы алгоритмизации и программирования» (кликер, случайные вопросы, 4 лабораторные работы по 5 вопросов с ручным вводом ответа, звуки событий, фоновая музыка).</li>
+      <li><code>KAR.cpp</code> — модуль дисциплины «Компьютерные языки разметки» (система случайных вопросов, лабораторные работы, звуковые эффекты).</li>
+      <li><code>OPI.cpp</code> — модуль дисциплины «Основы программной инженерии» (система случайных вопросов, лабораторные работы, звуковые эффекты).</li>
+      <li><code>LINAL.cpp</code> — модуль дисциплины «Линейная алгебра» (система случайных вопросов, лабораторные работы, звуковые эффекты).</li>
+    </ol>
+
+    <h3>Входные и выходные данные</h3>
+    <div class="card-list">
+      <div class="info-card">
+        <h3>Входные данные</h3>
+        <ul>
+          <li>События левой кнопки мыши (<code>sf::Event::MouseButtonPressed</code>) — навигация по меню, клики обучения, выбор лабораторной работы.</li>
+          <li>Нажатия цифровых клавиш <code>1–4</code> (<code>sf::Event::KeyPressed</code>) — выбор варианта ответа в тестовых вопросах.</li>
+          <li>Текстовый ввод цифр <code>0–9</code>, клавиш <code>Backspace</code> и <code>Enter</code> (<code>sf::Event::TextEntered</code>) — ввод и подтверждение ответа в лабораторных работах.</li>
+          <li>Ресурсные файлы: шрифты <code>.ttf</code>, аудиофайлы (<code>.mp3</code> / <code>.wav</code>).</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Выходные данные</h3>
+        <ul>
+          <li>Графический интерфейс окна игры (<code>sf::RenderWindow</code>), отрисовка прогресса подготовленности, текста вопросов, поля ввода и статусов сдачи лабораторных («СДАНО»).</li>
+          <li>Звуковой поток (<code>sf::Music</code>) при взаимодействии с элементами интерфейса.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Руководство пользователя -->
+  <section id="guide">
+    <h2>Руководство пользователя и игровые механики</h2>
+
+    <h3>Главное меню</h3>
+    <p>На стартовом экране отображается список доступных для изучения дисциплин: <strong>ОПИ</strong> (Основы программной инженерии), <strong>КЯР</strong> (Компьютерные языки разметки), <strong>АЛОВС</strong> (Арифметико-логические основы вычислительных систем), <strong>ЛИНАЛ</strong> (Линейная алгебра) и <strong>ОАиП</strong> (Основы алгоритмизации и программирования).</p>
+    <p>Под названием каждого предмета отображается текущий показатель <strong>подготовленности</strong> игрока (может принимать отрицательные значения при серии ошибок). Для выхода из приложения используется клавиша <code>Esc</code>.</p>
+
+    <h3>Экран дисциплины и игровой процесс</h3>
+    <ul>
+      <li><strong>Набор очков («УЧИТЬСЯ — случайный вопрос»):</strong> Нажатие на центральную круглую кнопку запускает тестирование по теории. За правильные ответы начисляются очки подготовленности, за неверные — списываются.</li>
+      <li><strong>Сдача лабораторных / контрольных работ:</strong> В правой панели расположены 4 последовательных задания. Для допуска к каждой работе требуется набрать пороговое количество очков подготовленности (например, 5 очков). После успешного выполнения статус меняется на <strong>«СДАНО»</strong>, открывая доступ к следующей работе.</li>
+      <li><strong>Справка («ОТКРЫТЬ СПРАВКУ»):</strong> Выводит подробные правила игры и условия допуска к сдаче работ.</li>
+      <li><strong>Музыкальный плеер («МУЗЫКА — мой трек»):</strong> Открывает модальное окно настроек фонового аудио, где отображается текущий трек (<code>OAIP_Emotion_Level_2.mp3</code> по умолчанию) и доступны функции выбора собственного аудиофайла с компьютера (<code>Выбрать свой файл...</code>) или сброса к стандартной мелодии (<code>Вернуть по умолчанию</code>).</li>
+      <li><strong>Навигация:</strong> Клавиша <code>Esc</code> закрывает активное модальное окно или возвращает игрока в главное меню.</li>
+    </ul>
+  </section>
+
+  <!-- 6. Планы по развитию -->
+  <section id="backlog">
+    <h2>Планы по развитию (Release 2 / Backlog)</h2>
+    <ul>
+      <li>Добавление системы сохранения и загрузки прогресса студента в локальный файл (TXT).</li>
+      <li>Внедрение финального этапа по каждой дисциплине — <strong>Экзамен / Зачёт</strong>, открывающегося после сдачи всех 4 лабораторных работ.</li>
+      <li>Добавление шкалы энергии/стресса студента и случайных событий студенческой жизни.</li>
+      <li>Расширение банка теоретических вопросов и практических задач по всем пяти модулям.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Документация и скачивание -->
+  <section id="download">
+    <h2>Документация и релизная сборка</h2>
+    <p>Полная техническая документация (Product Backlog, User Stories, диаграммы вариантов использования и тест-кейсы) оформлена в файле <code>README.md</code> в репозитории проекта на GitHub.</p>
+    <p><strong>Релизная сборка <code>BSTU_LIFE.exe</code> (Release x64)</strong> — готовый исполняемый файл для ОС <strong>Windows 10 / 11</strong> с упакованными ресурсами (шрифты, звуки, библиотеки SFML). Установка не требуется.</p>
+    <div class="actions">
+      <a href="BSTU.exe" class="btn btn-primary" download>Скачать BSTU_LIFE.exe</a>
+      <a href="https://github.com/KKiryl4/BSTU-clicker.git" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Открыть репозиторий и README на GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 BSTU clicker (BSTU LIFE). Учебный проект БГТУ — Лабораторная работа №12 (07.12.2026 – 21.12.2026).
+</footer>
+
+</body>
+</html>
