@@ -8,6 +8,10 @@
 #include <vector>
 #include <random>
 #include <SFML/Audio.hpp>
+#include "theme.h"
+#include "music.h"
+#include "filedialog.h"
+#include "musicpanel.h"
 
 void runOPI(sf::RenderWindow& window, GameData& data);
 void runKAR(sf::RenderWindow& window, GameData& data);
