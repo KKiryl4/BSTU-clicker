@@ -5,6 +5,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
 
     //Переменные для работы//
     QuestOAIP questData; //Подключаю вопросы из gamedata
+    QuestOAIPlab questLab;
     static std::mt19937 gen(std::random_device{}()); //Создание генератора рандомных чисел для вопросов
     std::uniform_int_distribution<> dist(0, questData.oaip.size() - 1);
     int RandomQuest = 0; //Переменная для вывода рандомного вопроса
@@ -21,6 +22,10 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
 
     //////////////
 
+    sf::Music clickMus; //Переменная для музыки
+    clickMus.openFromFile("nosehonk.mp3");
+    clickMus.setLoop(false); //Музыка играет по кругу
+    clickMus.setVolume(30.f); //Громкость от 0 до 100
 
     sf::Music correctMus; //Переменная для музыки
     correctMus.openFromFile("kidcheer.mp3");
@@ -218,7 +223,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
 
                         if (labStep >= (int)currentVector.size()) { //Все вопросы работы пройдены
                             ShowLab[activeLab] = false;
-                            Lab[activeLab] = true;
+                            data.LabOAIP[activeLab] = true;
                             activeLab = -1;
                             labStep = 0;
                         }
@@ -319,6 +324,9 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
                 else if (!ShowRandomQuest) {
                     return; //Выход в меню, музыка выключится сама
                 }
+                else if (!ShowRandomQuest) {
+                    return; //Выход в меню, музыка выключится сама
+                }
             }
             if (ShowRandomQuest) {
                 if (event.type == sf::Event::KeyPressed) {
@@ -330,6 +338,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
 
                     if (pressedKey != 0) {
                         if (pressedKey == questData.oaip[RandomQuest].correctOption) {
+                            correctMus.play();
                             data.ClickCounterOAIP += 1;
                             ShowRandomQuest = false;
                         }
@@ -338,6 +347,7 @@ void runOAIP(sf::RenderWindow& window, GameData& data) {
                             ShowRandomQuest = false;
                             ShowFalse = true;
                             perezdacha.restart();
+                            nocorrectMus.play();
                         }
                     }
                 }

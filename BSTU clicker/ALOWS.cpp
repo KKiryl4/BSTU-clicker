@@ -155,8 +155,8 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
     sf::Text txtSDAL = Theme::text(L"Сдано", font, 13, sf::Color(24, 32, 40));
 
     //////////////
-    
-    
+
+
     //Главный цикл//
     while (window.isOpen()) {
         sf::Vector2f cursorPosition = window.mapPixelToCoords(sf::Mouse::getPosition(window)); //Переменная которая записывает всю информацию про курсор
@@ -191,7 +191,7 @@ void runALOWS(sf::RenderWindow& window, GameData& data) {
                         labStep++;
                         if (labStep >= (int)currentVector.size()) { //Все вопросы работы пройдены
                             ShowLab[activeLab] = false;
-                            Lab[activeLab] = true;
+                            data.LabALOWS[activeLab] = true;
                             activeLab = -1;
                             labStep = 0;
                         }

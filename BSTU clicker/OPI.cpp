@@ -2,8 +2,8 @@
 #include <algorithm>
 void runOPI(sf::RenderWindow& window, GameData& data) {
 
-    //Переменные для работы//
-    QuestOPI questData; //Подключаю вопросы из gamedata
+    // Переменные для работы
+    QuestOPI questData;
     QuestOPIlab questLab;
     static std::mt19937 gen(std::random_device{}()); //Создание генератора рандомных чисел для вопросов
     std::uniform_int_distribution<> dist(0, questData.labsOPI.size() - 1);
@@ -36,11 +36,31 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
     nocorrectMus.setLoop(false);
     nocorrectMus.setVolume(30.f);
 
-    //Шрифты
+    bool ShowLab[4] = { false, false, false, false };
+    bool ShowRandomQuest = false;
+    bool ShowFalse = false;
+
+    const float secundi = 2.0f;
+    sf::Clock perezdacha;
+    sf::Event event;
+
+    int labStep = 0;
+    int activeLab = -1; // ВАЖНО: -1, чтобы лаба не была активна сразу при старте
+
+    // Шрифты
     sf::Font font;
     font.loadFromFile("Montserrat.ttf");
 
+    // Музыка
+    sf::Music clickMus;
+    clickMus.openFromFile("nosehonk.mp3");
+    clickMus.setLoop(false);
+    clickMus.setVolume(30.f);
 
+    sf::Music correctMus;
+    correctMus.openFromFile("kidcheer.mp3");
+    correctMus.setLoop(false);
+    correctMus.setVolume(30.f);
 
     // добавление кнопок
     sf::CircleShape btnClick(radius); //Круглая кнопка «Учиться»
@@ -146,6 +166,14 @@ void runOPI(sf::RenderWindow& window, GameData& data) {
 
     //Главный цикл
     while (window.isOpen()) {
+        sf::Vector2f cursorPosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+
+        // Подсветка кнопок
+        btnLab1.setOutlineColor(btnLab1.getGlobalBounds().contains(cursorPosition) ? sf::Color::White : sf::Color(218, 165, 32));
+        btnLab2.setOutlineColor(btnLab2.getGlobalBounds().contains(cursorPosition) ? sf::Color::White : sf::Color(218, 165, 32));
+        btnLab3.setOutlineColor(btnLab3.getGlobalBounds().contains(cursorPosition) ? sf::Color::White : sf::Color(218, 165, 32));
+        btnLab4.setOutlineColor(btnLab4.getGlobalBounds().contains(cursorPosition) ? sf::Color::White : sf::Color(218, 165, 32));
+        btnClick.setOutlineColor(btnClick.getGlobalBounds().contains(cursorPosition) ? sf::Color::White : sf::Color(218, 165, 32));
 
         sf::Vector2f cursorPosition = window.mapPixelToCoords(sf::Mouse::getPosition(window)); //Переменная которая записывает всю информацию про курсор
 

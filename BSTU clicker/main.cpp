@@ -47,6 +47,7 @@ int main() {
 
 	//Главный цикл
 	while (window.isOpen()) {
+
 		sf::Vector2f cursorPosition = window.mapPixelToCoords(sf::Mouse::getPosition(window));
 
 		while (window.pollEvent(event)) { //Обработка действий пользователя

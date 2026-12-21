@@ -1,5 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <SFML/System/String.hpp>
 #include <iostream>
 #include <fstream>
 #include <cstdlib> 

@@ -5,6 +5,7 @@ void runLINAL(sf::RenderWindow& window, GameData& data) {
 
     //Переменные для работы//
     QuestLINAL questData; //Подключаю вопросы из gamedata
+    QuestLINALkr questLab;
     static std::mt19937 gen(std::random_device{}()); //Создание генератора рандомных чисел для вопросов
     std::uniform_int_distribution<> dist(0, questData.linal.size() - 1);
     int RandomQuest = 0; //Переменная для вывода рандомного вопроса
@@ -158,6 +159,17 @@ void runLINAL(sf::RenderWindow& window, GameData& data) {
         return out;
     };
 
+    std::string userInput = "";
+    sf::Text txtInput;
+    txtInput.setFont(font);
+    txtInput.setCharacterSize(20);
+    txtInput.setFillColor(sf::Color(255, 255, 255));
+    txtInput.setPosition(425.f, 458.f);
+
+    sf::Text txtSDAL(L"(Сдано)", font, 14);
+    txtSDAL.setPosition(845.f - txtSDAL.getGlobalBounds().width / 2.f, 55.f);
+    txtSDAL.setFillColor(sf::Color(255, 255, 255));
+
     //////////////
 
 
@@ -216,6 +228,49 @@ void runLINAL(sf::RenderWindow& window, GameData& data) {
                     }
                 }
             }
+
+            if (activeLab != -1) {
+                auto& currentVector = questLab.krLINAL[activeLab];
+
+                if (event.type == sf::Event::TextEntered) {
+                    if (event.text.unicode >= '0' && event.text.unicode <= '9' && userInput.size() < 9) {
+                        userInput += static_cast<char>(event.text.unicode);
+                    }
+                    else if (event.text.unicode == '\b' && !userInput.empty()) {
+                        userInput.pop_back();
+                    }
+                    txtInput.setString(userInput);
+                }
+
+                if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Enter && !userInput.empty()) {
+                    int answer = std::stoi(userInput);
+
+                    if (answer == currentVector[labStep].correctOption) {
+                        userInput = "";
+                        txtInput.setString("");
+                        labStep++;
+
+
+                        if (labStep >= currentVector.size()) {
+                            ShowLab[activeLab] = false;
+                            Lab[activeLab] = true;
+                            activeLab = -1;
+                            labStep = 0;
+                        }
+                    }
+                    else {
+                        userInput = "";
+                        txtInput.setString("");
+                        ShowLab[activeLab] = false;
+                        activeLab = -1;
+                        labStep = 0;
+                        ShowFalse = true;
+                        perezdacha.restart();
+                        nocorrectMus.play();
+                    }
+                }
+            }
+
 
             if (event.type == sf::Event::Closed) {
                 window.close();

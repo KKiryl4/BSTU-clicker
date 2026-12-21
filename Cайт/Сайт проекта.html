@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BSTU LIFE — сайт проекта</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #0b0b0b;
+      color: white;
+      line-height: 1.6;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* --- Боковая панель --- */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      background-color: #161616;
+      padding: 30px 20px;
+      box-sizing: border-box;
+      border-right: 1px solid #2a2a2a;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 40px;
+      color: greenyellow;
+      letter-spacing: 1px;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nav-menu a {
+      color: #cccccc;
+      text-decoration: none;
+      font-size: 16px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .nav-menu a:hover {
+      background-color: #262626;
+      color: greenyellow;
+    }
+
+    .sidebar-btn {
+      margin-top: auto;
+      background-color: greenyellow;
+      color: black;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .sidebar-btn:hover {
+      background-color: #9be622;
+    }
+
+    /* --- Основной контент --- */
+    .content {
+      flex: 1;
+      padding: 0 50px;
+      max-width: 1100px;
+    }
+
+    section {
+      min-height: 90vh;
+      padding: 60px 0;
+      border-bottom: 1px solid #222;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin: 0 0 15px 0;
+      color: greenyellow;
+    }
+
+    h2 {
+      font-size: 32px;
+      margin: 0 0 25px 0;
+      border-left: 4px solid greenyellow;
+      padding-left: 15px;
+    }
+
+    p {
+      color: #cccccc;
+      font-size: 18px;
+      max-width: 750px;
+    }
+
+    /* --- Кнопки --- */
+    .btn {
+      display: inline-block;
+      background-color: greenyellow;
+      color: black;
+      padding: 14px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-top: 20px;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(173, 255, 47, 0.3);
+    }
+
+    /* --- Сетка карточек --- */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background-color: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    .card h3 {
+      color: greenyellow;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    /* --- Блок скачивания --- */
+    .download-box {
+      background-color: #161616;
+      border: 1px solid #333;
+      border-radius: 14px;
+      padding: 35px;
+      max-width: 650px;
+    }
+
+    .sys-req {
+      margin-top: 20px;
+      padding-left: 20px;
+      color: #aaa;
+    }
+
+    /* --- Карточки авторов --- */
+    .author-card {
+      background-color: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .author-card h3 {
+      margin: 0 0 8px 0;
+      color: greenyellow;
+      font-size: 20px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background-color: #24331a;
+      color: greenyellow;
+      border: 1px solid #3c5928;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .author-card p {
+      font-size: 14px;
+      margin: 0;
+      color: #bbb;
+      line-height: 1.5;
+    }
+
+    /* --- Подвал --- */
+    footer {
+      padding: 30px 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* --- Адаптивность для телефонов --- */
+    @media (max-width: 768px) {
+      .layout {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid #2a2a2a;
+      }
+      .nav-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .sidebar-btn {
+        display: none;
+      }
+      .content {
+        padding: 0 20px;
+      }
+      h1 {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- Боковая панель -->
+    <aside class="sidebar">
+      <div class="logo">BSTU LIFE</div>
+      <nav class="nav-menu">
+        <a href="#hero">Главная</a>
+        <a href="#about">О проекте</a>
+        <a href="#download">Скачать</a>
+        <a href="#author">Об авторах</a>
+      </nav>
+      <a href="#download" class="sidebar-btn">Скачать .exe</a>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="content">
+
+      <!-- 1. ГЛАВНАЯ -->
+      <section id="hero">
+        <h1>BSTU LIFE</h1>
+        <p>
+          Увлекательный пиксельный симулятор студента БГТУ. Выбирай дисциплины (ОПИ, КЯР, АЛОВС, ЛИНАЛ, ОАиП), 
+          сдавай лабораторные работы и доживи до сессии без пересдач!
+        </p>
+        <div>
+          <a href="#download" class="btn">Скачать игру (.exe)</a>
+        </div>
+      </section>
+
+      <!-- 2. О ПРОЕКТЕ -->
+      <section id="about">
+        <h2>О проекте</h2>
+        <p>
+          <strong>BSTU LIFE</strong> разработана на языке C++ с использованием графической библиотеки SFML. 
+          В игре представлены 5 ключевых предметов первого курса: ОПИ, КЯР, АЛОВС, ЛИНАЛ и ОАиП.
+        </p>
+
+        <div class="grid-cards">
+          <div class="card">
+            <h3>5 учебных дисциплин</h3>
+            <p>Выбирай любой предмет в главном меню и закрывай лабораторные работы одну за другой.</p>
+          </div>
+          <div class="card">
+            <h3>Звук и атмосфера</h3>
+            <p>Ретро-графика, зимний снегопад на фоне и звуковое сопровождение при ответах и пересдачах.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. СКАЧАТЬ -->
+      <section id="download">
+        <h2>Скачать игру</h2>
+        <div class="download-box">
+          <h3>Версия 1.0 (Release x64)</h3>
+          <p>Готовый автономный исполняемый файл <code>BSTU_LIFE.exe</code> — все шрифты, текстуры и звуки уже вшиты внутрь.</p>
+          
+          <a href="BSTU_LIFE.exe" download class="btn">Скачать BSTU_LIFE.exe</a>
+
+          <ul class="sys-req">
+            <li><strong>ОС:</strong> Windows 10 / 11 (64-bit)</li>
+            <li><strong>Установка:</strong> Не требуется — просто скачай <code>BSTU_LIFE.exe</code> и запусти двойным кликом</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. ОБ АВТОРАХ -->
+      <section id="author">
+        <h2>Об авторах</h2>
+        <p>
+          Разработка велась по методологии <strong>Scrum</strong> в рамках спринта <code>Release1 / Sprint1</code> 
+          с использованием удалённого репозитория GitHub и распределением задач по веткам.
+        </p>
+
+        <div class="grid-cards">
+          <div class="author-card">
+            <h3>Каханчик Кирилл</h3>
+            <span class="role-badge">Scrum Master • Ядро • АЛОВС</span>
+            <p>Координация команды, GitHub (<code>main</code>), главный цикл <code>main.cpp</code>, <code>gamedata.h</code>, модуль <code>ALOWS.cpp</code>, система вопросов, контрольных и звук.</p>
+          </div>
+
+          <div class="author-card">
+            <h3>Сидоров Роман</h3>
+            <span class="role-badge">Разработчик модуля КЯР</span>
+            <p>Модуль <code>KAR.cpp</code>, система лабораторных работ, система случайных вопросов, звуковые эффекты.</p>
+          </div>
+
+          <div class="author-card">
+            <h3>Татуйко Михаил</h3>
+            <span class="role-badge">Разработчик модуля ОАиП</span>
+            <p>Модуль <code>OAIP.cpp</code>, система случайных вопросов, система лабораторных работ, звуковые эффекты.</p>
+          </div>
+
+          <div class="author-card">
+            <h3>Пушняков Богдан</h3>
+            <span class="role-badge">Разработчик модуля ОПИ</span>
+            <p>Модуль <code>OPI.cpp</code>, система случайных вопросов, система лабораторных работ, звуковые эффекты.</p>
+          </div>
+
+          <div class="author-card">
+            <h3>Клакевич Михаил</h3>
+            <span class="role-badge">Разработчик модуля ЛИНАЛ</span>
+            <p>Модуль <code>LINAL.cpp</code>, система лабораторных работ, звуковые эффекты, система случайных вопросов.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © 2026 BSTU LIFE. Учебный проект БГТУ.
+      </footer>
+
+    </main>
+  </div>
+
+</body>
+</html>
